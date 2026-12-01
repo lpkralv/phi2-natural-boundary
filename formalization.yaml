@@ -1,0 +1,140 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Natural boundaries of the Goldbach generating series"
+  description: >-
+    For each integer r ≥ 2, Φ_r is the Dirichlet series for ordered r-fold sums
+    weighted by the von Mangoldt function. Under H∞, which bounds the number of
+    nontrivial zeta zeros to the right of each fixed line Re s = 1/2 + δ for
+    δ > 0, and explicit estimates for zeta zeros and the Gamma function, Φ_r
+    continues meromorphically to Re s > r − 1 and has a natural boundary on
+    Re s = r − 1. Under H∞ and the stated inputs, a zero off the critical line
+    forces a simple real pole of Φ₂ at twice the supremum of the real parts of
+    the zeros, with an explicit positive residue. Absence of real poles in
+    (1, 2) characterizes RH under those inputs. The retained RH development
+    identifies the simple poles and residues in the continuation half-plane
+    and gives a reduction to Φ₂ and radial limits under the stated hypotheses.
+  authors:
+    - name: "Louis P. Slothouber"
+      orcid: "0009-0005-4535-3306"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Louis P. Slothouber"
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11P32", "11M06", "30B40"]
+
+sources:
+  - title: "The Egami–Matsumoto conjecture: a natural boundary of the Goldbach generating series"
+    authors: ["Louis P. Slothouber"]
+    id: "hexagon:2611.00834v2"
+    type: paper
+    location: "https://hexagonmath.org/2611.00834v2"
+    relationship: formalizes
+    note: >-
+      Zenodo DOI 10.5281/zenodo.24483697. Theorem A gives the H∞ boundary results,
+      Theorem C gives the real pole and RH criterion, and Corollary B and
+      Section 7 give the RH results. Section 10 describes the classical forms.
+  - title: "The Theory of the Riemann Zeta-Function"
+    authors: ["E. C. Titchmarsh"]
+    contributors:
+      - name: "D. R. Heath-Brown"
+        role: "Reviser of the second edition"
+    type: book
+    location: "Oxford University Press, second edition, 1986"
+    relationship: background
+    note: "Chapter IX and the functional equation supply the classical zeta premises described in the README."
+  - title: "NIST Digital Library of Mathematical Functions"
+    type: other
+    location: "https://dlmf.nist.gov/5.11"
+    relationship: background
+    note: "Equation 5.11.3 supplies the Gamma estimate used in the premise StirlingStrip."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The Lean results are conditional. The H∞ natural-boundary results assume
+    H∞, zero symmetry, both conjuncts of the zero-count premise, the local
+    logarithmic-derivative expansion, Littlewood's gap bound and a uniform
+    Stirling estimate. The real-pole and RH criterion results omit the gap bound.
+    Some versions explicitly take real zeta nonvanishing, which the library proves.
+    The RH natural-boundary results use RH with the local zero count, local
+    logarithmic-derivative expansion and gap bound. Their continuation and
+    pole catalogues need RH alone. The radial limits use RH and the first two
+    classical zeta estimates. The full-continuation radial limits require a
+    nonzero ordinate, while the Φ₂ remainder limit also holds at zero.
+    Classical facts missing from Mathlib enter as proposition-valued hypotheses.
+    The paper's written unconditional consequence is outside the formalized scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Anthropic Claude Fable", "Anthropic Claude Opus"]
+      framework: "Anthropic Claude Code"
+      tool_setup: "AI agents wrote and reviewed the Lean development using Lean and its build tools."
+    - method: agent
+      models: ["OpenAI GPT models"]
+      framework: "OpenAI Codex"
+      tool_setup: "AI agents wrote and reviewed the Lean development and checked the Palomar wrappers."
+  notes: "The formalization used both agent systems for development and review. The author relies on the Lean kernel and axiom checks."
+
+fidelity:
+  divergences: >-
+    The H∞ statements take zero symmetry and the full Z2 count premise, including
+    its unused asymptotic conjunct. The retained RH proofs use the original
+    RH route, while the paper also gives a derivation using the H∞ machinery.
+    The retained RH classical corollaries test agreement at every point of
+    the right half-disc. The H∞ classical statements test agreement at every
+    analytic point there. The README gives the correspondence and the exact
+    assumptions for each family. Novelty has not been independently established.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["Anthropic Claude agents", "OpenAI Codex agents"]
+  notes: >-
+    AI agents wrote and reviewed the Lean development. No human mathematician
+    has checked it line by line. The author relies on Lean kernel checking and
+    on auditing the axioms of the proved declarations. The analytic premises
+    are visible in the theorem statements as hypotheses.
+
+alignment:
+  namespace: "Phi2Palomar"
+  statements:
+    - source: "Theorem A(i)–(ii)"
+      lean: "Phi2Palomar.Phi2HInf.phi2_hinf_natural_boundary"
+      module: "Solution"
+      status: "proved"
+      note: "Conditional continuation and boundary for the double series."
+    - source: "Theorem A(iii)"
+      lean: "Phi2Palomar.Phi2HInf.phiR_hinf_natural_boundary"
+      module: "Solution"
+      status: "proved"
+      note: "Conditional continuation and boundary for the ordered r-fold series."
+    - source: "Theorem C(i)"
+      lean: "Phi2Palomar.Phi2HInf.phi2_hinf_pole_twoBsup"
+      module: "Solution"
+      status: "proved"
+      note: "Positive residue at the simple pole at 2B when a zero lies off the critical line."
+    - source: "Theorem C(ii)"
+      lean: "Phi2Palomar.Phi2HInf.phi2_hinf_rh_iff_no_real_pole_of_continuation"
+      module: "Solution"
+      status: "proved"
+      note: "RH criterion for any continuation agreeing off a relatively discrete set."
+    - source: "Corollary B(i)–(ii)"
+      lean: "Phi2Palomar.phi2_natural_boundary"
+      module: "Solution"
+      status: "proved"
+      note: "Retained RH result for Φ₂, with its exact pole and residue catalogue."
+    - source: "Corollary B(iv)"
+      lean: "Phi2Palomar.phiR_natural_boundary"
+      module: "Solution"
+      status: "proved"
+      note: "Retained RH result for Φ_r, with its exact pole and residue catalogue."
+
+acknowledgements: "Lean, Mathlib and PrimeNumberTheoremAnd provide the libraries used by the development."
