@@ -3,9 +3,11 @@
   "solution_module": "Solution",
   "theorem_names": [
     "Phi2Palomar.Phi2Proof.phi2_continuation",
+    "Phi2Palomar.Phi2Proof.differentiableOn_Hphi2",
     "Phi2Palomar.Phi2Proof.tendsto_eta_Hphi2",
     "Phi2Palomar.PhiRProof.phiR_continuation",
     "Phi2Palomar.PhiRProof.tendsto_eta_Phi2c",
+    "Phi2Palomar.Phi2HInf.phi2_hinf_continuation",
     "Phi2Palomar.Phi2HInf.phi2_hinf_natural_boundary",
     "Phi2Palomar.Phi2HInf.phiR_hinf_natural_boundary",
     "Phi2Palomar.Phi2HInf.phi2_hinf_natural_boundary_classical",

@@ -9,25 +9,27 @@ Lean 4 code for the paper
 >
 > Version 1 on Hexagon carried the title *The Egami–Matsumoto conjecture under the Riemann Hypothesis alone: a natural boundary of the Goldbach generating series*. Version 2 adds the unconditional consequence of Alpöge's Lean proof of RH, as certified by the Lean and Mathlib communities; that step is a written argument and is not part of this formalization.
 
+This README documents the upstream release. The Palomar registry exports the declarations in
+`Solution` under `Phi2Palomar`. See `formalization.yaml` for the registry's correspondence with the paper.
+
 Release `v1.2` contains the H∞ development of Theorems A and C and the retained RH development of Corollary B in one Lake
 project. Import `Phi2NB` to use both. Plain `lake build` builds the single default target `Phi2NB`.
 
 ## What it proves
 
-Let Φ₂(s) = Σ_{m,n ≥ 1} Λ(m)Λ(n)(m+n)^(-s), which converges absolutely for Re s > 2. Assume H∞: for every δ > 0,
-only finitely many non-trivial zeros ρ = β + iγ of ζ have β > 1/2 + δ. Then Φ₂ continues meromorphically to
-Re s > 1, and Re s = 1 is its natural boundary. For every integer r ≥ 2, the corresponding ordered r-fold series
-Φ_r continues meromorphically to Re s > r − 1, and Re s = r − 1 is its natural boundary.
+The Lean theorems for Theorem A assume H∞, zero symmetry, zero counts, the local logarithmic-derivative
+estimate, the gap bound, and strip Stirling. Theorem C omits the gap bound. Some public formulations
+of C expose the proved real-zeta nonvanishing input as a premise.
 
-Under H∞ the formal development also proves the real point 2B of Φ₂ (B = sup of the real parts of the zeros, when a zero
-lies off the line): it is a simple pole with residue ν(2B)/Γ(2B) > 0, where ν(2B) = Σ_{β = B} m(ρ)²|Γ(ρ)|². It also
-proves that RH holds if and only if Φ₂ has no pole in the real interval (1, 2). This is Theorem C of the paper.
+Let Φ₂(s) = Σ_{m,n ≥ 1} Λ(m)Λ(n)(m+n)^(-s), which converges absolutely for Re s > 2. Under Theorem A's
+premises, Φ₂ continues meromorphically to Re s > 1, and Re s = 1 is its natural boundary. For every
+integer r ≥ 2, the corresponding ordered r-fold series Φ_r continues meromorphically to Re s > r − 1,
+and Re s = r − 1 is its natural boundary.
 
-The formal theorems are implications. Their hypotheses are H∞ and five classical inputs about the zeros of ζ
-and the Gamma function. Each input is a proposition about Mathlib's functions and is taken as a hypothesis;
-none is proved here as an unconditional theorem. What Lean checks is that these hypotheses imply the results.
-RH is not a premise of any H∞ theorem; in Theorem C(ii) it is one side of an equivalence. The classical inputs, their sources and the precise difference from the
-paper's input list are given below.
+Under Theorem C's premises, if a zero lies off the critical line, Φ₂ has a simple pole at 2B, where B is
+the supremum of the real parts of the nontrivial zeros. Its residue is ν(2B)/Γ(2B) > 0, where
+ν(2B) = Σ_{β = B} m(ρ)²|Γ(ρ)|². Theorem C also proves that RH holds if and only if Φ₂ has no pole in
+the real interval (1, 2). The premise table below gives the precise hypotheses and their sources.
 
 The RH results of release `v1.1` remain available with the same public theorem statements. They give the exact
 simple poles and residues, the natural boundaries of Φ₂ and Φ_r, the reduction to Φ₂ and the radial limits.
@@ -70,15 +72,17 @@ which says ζ(σ) ≠ 0 for 0 < σ < 1. It is not a hypothesis of the developmen
 `riemannZeta_ne_zero_of_mem_Ioo` (`Phi2NB/ZetaRealNonvanishing.lean`). The companions `phi2_hinf_pole_twoBsup'` and
 `phi2_hinf_rh_iff_no_real_pole'`, stated for `Phi2cHInf`, omit it; `phi2_hinf_rh_iff_no_real_pole` is the same
 equivalence for `Phi2cHInf` with the premise. All take `Hinf`, `Z1`, `Z2`, `Z3` and `StirlingStrip`;
-`ZLittlewood` is not used. Only 2B is proved to be a pole; the statements say nothing about other real points of (1, 2).
+`ZLittlewood` is not used. Theorem C singles out 2B in the off-critical-line case. The classification
+of the remaining candidate poles in that case is outside its scope. Its RH criterion quantifies
+over the whole interval (1, 2).
 
 The retained RH main theorems are `phi2_natural_boundary`, in `Phi2NB/Phi2/Statement.lean`, and
 `phiR_natural_boundary`, in `Phi2NB/PhiR/Statement.lean`. For Φ₂ the poles are 2 and 1 + ρ, with residues 1 and
 −2m(ρ)/ρ. For Φ_r they are r and r − 1 + ρ, with residues 1/(r − 1)! and
 −r m(ρ) Γ(ρ)/Γ(r − 1 + ρ). The theorems assert that these are simple poles with nonzero residues.
-Their `_classical` corollaries exclude agreement at every point of the half-disc. That formulation is weaker
-than the new H∞ classical form; the retained codiscrete RH boundary clauses also exclude agreement only at
-analytic points, as Section 10 of the paper explains.
+The retained RH classical corollaries exclude agreement at every point of the right half-disc.
+The main RH boundary clauses exclude codiscrete agreement, which also rules out agreement at all
+analytic points of F.
 
 The continuation results `Phi2Proof.phi2_continuation` and `PhiRProof.phiR_continuation` use RH alone, as do
 `phiR_reduction` for r ≥ 3 and `phiR_singular_iff`. The radial limits `Phi2Proof.tendsto_eta_Hphi2`,
@@ -106,7 +110,7 @@ The first five names are in `Paper2`; `StirlingStrip` is in `Phi2HInf`.
 
 The Theorem C statements add `ZetaNoZeroIoo` (ζ(σ) ≠ 0 for 0 < σ < 1), defined and proved as `zetaNoZeroIoo` in
 `Phi2NB/Phi2HInf/ZetaNoZeroIoo.lean`. It is not an unconditional input: Lean proves it from
-`riemannZeta_ne_zero_of_mem_Ioo`, and three of the statements list it as a premise only to show where it is used.
+`riemannZeta_ne_zero_of_mem_Ioo`, and four of the main statements list it as a premise to show where it is used.
 
 `Z1`, `Z2`, `Z3` and `ZLittlewood` are extracted in `Phi2NB/HInfSupport/Paper2/Defs.lean`;
 `StirlingStrip` is in `Phi2NB/Phi2HInf/Defs.lean`. The formal numbering differs from the paper's numbering.
@@ -115,9 +119,9 @@ and (G4) is `StirlingStrip`. Lean also assumes the symmetries and the asymptotic
 the asymptotic conjunct, but v1.2 retains it to preserve the H∞ statements exactly. No `Z4`, `Z5`, `Z6`, `Z7` or
 hypothesis on additive relations between ordinates is a premise of the main theorems.
 
-The RH theorems retain Mathlib's `RiemannHypothesis`, defined in `Mathlib/NumberTheory/LSeries/RiemannZeta.lean`,
-which says that every non-trivial zero has real part 1/2,
-and these three premises in `Phi2NB/Paper2/Defs.lean`:
+The retained RH natural-boundary theorems assume Mathlib's `RiemannHypothesis` and the three premises below.
+The standalone RH continuations and remainder holomorphy assume RH alone.
+The radial limits assume RH and the local zero count and logarithmic-derivative expansion.
 
 | Lean premise | Classical statement | Source |
 |---|---|---|
@@ -141,7 +145,7 @@ have the suffix `_fullZ2`. The eight renamed helpers and all extracted declarati
 `release-tools/extraction.json`; no v1.1 public theorem is renamed or restated.
 
 `STATEMENT-DIFF.md` gives every public main statement beside its v1.1 and in-repo counterparts, including the
-four H∞ statements and the seven statements of Theorem C that are new in v1.2. All v1.1 statements and all H∞
+four H∞ statements and the six main statements of Theorem C that are new in v1.2. All v1.1 statements and all H∞
 statements are byte-identical to their respective inputs. Only imports, extraction comments and the eight internal helper names change in the H∞ extraction.
 The comment on the pre-existing `Hinf` definition now describes its use in v1.2. The unextracted in-repo tree
 still defines the same names independently and must not be imported alongside this library.
@@ -195,7 +199,8 @@ PrimeNumberTheoremAnd and all release modules then compiled from source after `l
 
 ## Correspondence with the paper
 
-These rows follow Appendix A of *The Egami–Matsumoto conjecture under the Riemann Hypothesis alone: a natural boundary of the Goldbach generating series*.
+This table maps the results of *The Egami–Matsumoto conjecture: a natural boundary of the Goldbach generating series*.
+It includes declarations printed in Appendix A, wrappers described in §10, and supporting declarations exported by the registry.
 H = `Hinf`, Sym = `Z1`, Count = `Z2`, Local = `Z3`, Gap = `ZLittlewood`, Stir = `StirlingStrip`.
 RvM, LDL and LG denote the three retained RH premises listed above. The declarations have the prefix
 `GoldbachBoundaries`.
@@ -207,13 +212,15 @@ RvM, LDL and LG denote the three retained RH premises listed above. The declarat
 | Theorem A(iii) | `Phi2HInf.phiR_hinf_natural_boundary` | Same premises, r ≥ 2; continuation to Re s > r − 1 and boundary there. |
 | Theorem A(iii), boundary in the sense of A(ii) | `Phi2HInf.phiR_hinf_natural_boundary_classical` | Same premises and r ≥ 2; analytic-point agreement on the half-disc. |
 | Theorem C(i), the pole at 2B | `Phi2HInf.phi2_hinf_pole_twoBsup` | Hinf, Sym, Count, Local, Stir, `ZetaNoZeroIoo` (proved as `Phi2HInf.zetaNoZeroIoo`), and a zero off the line; for `Phi2cHInf`. The primed `Phi2HInf.phi2_hinf_pole_twoBsup'` omits `ZetaNoZeroIoo`. |
-| Theorem C(i), every continuation | `Phi2HInf.phi2_hinf_pole_twoBsup_of_continuation` | Same premises as the previous row, including the zero off the line; residue ν(2B)/Γ(2B) and order −1 at 2B for every meromorphic F on Re s > 1 agreeing with Φ₂ outside a set without accumulation point in Re s > 2. |
+| Proposition 4.2(b) / Theorem A(i), explicit continuation | `Phi2HInf.phi2_hinf_continuation` | H, Sym, Count, Local, Stir. As in Proposition 4.2(b), `Phi2cHInf` is meromorphic on Re s > 1 and equals Φ₂ pointwise on Re s > 2. |
+| Theorem C(i), transfer to a continuation | `Phi2HInf.phi2_hinf_pole_twoBsup_of_continuation` | H, Sym, Count, Local, Stir, `ZetaNoZeroIoo`, and a zero off the line. Gives residue ν(2B)/Γ(2B) and order −1 at 2B for every meromorphic F on Re s > 1 agreeing codiscretely with Φ₂ on Re s > 2. |
 | Theorem C(ii), RH criterion | `Phi2HInf.phi2_hinf_rh_iff_no_real_pole_of_continuation` | Hinf, Sym, Count, Local, Stir, `ZetaNoZeroIoo`; `RiemannHypothesis` iff 0 ≤ order of F at every real x in (1, 2), for every such F. `phi2_hinf_rh_iff_no_real_pole` and the primed `phi2_hinf_rh_iff_no_real_pole'` state it for `Phi2cHInf`. |
 | Corollary B(i), B(ii) | `phi2_natural_boundary` | RH, RvM, LDL, LG; the first conjunct includes the exact simple poles and residues. The codiscrete boundary clause gives B(ii). |
 | Corollary B(ii), weaker classical form retained from v1.1 | `phi2_natural_boundary_classical` | RH, RvM, LDL, LG; excludes agreement at every point of the half-disc. |
-| Corollary B(iii) | `Phi2Proof.tendsto_eta_Hphi2` | RH, RvM, LDL; every real τ, including 0. `Hphi2` is the holomorphic remainder, with limit `pairAtom τ / Gamma (1 + τ * I)`. |
-| Corollary B(iv), continuation and boundary | `phiR_natural_boundary` | RH, RvM, LDL, LG, r ≥ 2; the first conjunct includes the exact simple poles and residues. |
-| Corollary B(iv), radial limit | `phiR_radial_limit` | RH, RvM, LDL, r ≥ 2, τ ≠ 0; stated for the constructed continuation `PhiRProof.PhiRc r`. |
+| Corollary B(iii), holomorphy | `Phi2Proof.differentiableOn_Hphi2` | Under RH, `Hphi2` is complex differentiable on Re s > 1. |
+| Corollary B(iii), radial-limit clause | `Phi2Proof.tendsto_eta_Hphi2` | RH, RvM, LDL. The registry signature gives the limit of η times `Hphi2` at 1 + iτ + η as η decreases to 0, for every real τ, including 0. The limit is `pairAtom τ / Gamma (1 + τ * I)`. |
+| Corollary B(iv), continuation and pole catalogue | `phiR_natural_boundary` | RH, RvM, LDL, LG, r ≥ 2. The first conjunct includes the exact simple poles and residues. The natural boundary is an additional conclusion. |
+| Corollary B(iv), radial limit | `phiR_radial_limit` | RH, RvM, LDL, r ≥ 2, τ ≠ 0. `PhiRProof.phiR_continuation` identifies the explicit `PhiRProof.PhiRc r` used in the limit with the series on Re s > r. |
 
 The retained `phiR_natural_boundary_classical`, `phiR_natural_boundary_two`, `phiR_reduction` and
 `phiR_singular_iff` are additional v1.1 public results; their exact statements are in `STATEMENT-DIFF.md`.

@@ -17,6 +17,8 @@ Theorems A and C and Corollary B of Louis P. Slothouber's preprint
 *The Egami–Matsumoto conjecture: a natural boundary of the Goldbach generating series*
 (hexagon:2611.00834v2). Each result takes its analytic premises as hypotheses.
 Agreement along `codiscreteWithin U` allows an exceptional set with no accumulation point in `U`.
+The `tsum` formulas use Lean's totalized sum. The integral formulas use Bochner integrals,
+which agree with the ordinary Mellin and contour integrals on their integrability domains.
 -/
 
 namespace Phi2Palomar
@@ -36,7 +38,8 @@ abbrev HH : Set ℂ := halfPlane 1
 /-- The multiplicity of a zeta zero, given by its meromorphic order as a natural number. -/
 @[expose] def zetaMult (ρ : ℂ) : ℕ := ((meromorphicOrderAt riemannZeta ρ).untopD 0).toNat
 
-/-- `(s - a) f(s) → c` as `s → a` through `s ≠ a`. At a simple pole this gives residue `c`. -/
+/-- Punctured product limit. As `s` tends to `a` through `s ≠ a`, `(s - a) f(s)` tends to `c`.
+For a meromorphic germ of order `-1`, this is its Laurent residue. The predicate asserts only the limit. -/
 @[expose] def HasResidue (f : ℂ → ℂ) (a c : ℂ) : Prop :=
   Tendsto (fun s => (s - a) * f s) (𝓝[≠] a) (𝓝 c)
 
@@ -46,7 +49,8 @@ with `U` outside a set with no accumulation point in the overlap. -/
   ∀ r : ℝ, 0 < r → ¬ ∃ f : ℂ → ℂ, MeromorphicOn f (ball z₀ r) ∧
     f =ᶠ[codiscreteWithin (ball z₀ r ∩ U)] F
 
-/-- Every point of `L` obstructs meromorphic extension of `F` from `U`. -/
+/-- At each point of `L` there is no local meromorphic extension of `F` agreeing
+codiscretely on the overlap with `U`. Use this with a meromorphic `F` on `U` and a specified boundary `L`. -/
 @[expose] def IsNaturalBoundary (F : ℂ → ℂ) (U L : Set ℂ) : Prop :=
   ∀ z₀ ∈ L, NoMeromorphicExtensionAt F U z₀
 
@@ -56,10 +60,12 @@ used on `Re s > 2`. Terms with a zero index vanish since `Λ(0) = 0`. -/
   ∑' mn : ℕ × ℕ, ((ArithmeticFunction.vonMangoldt mn.1 : ℝ) : ℂ) *
     ((ArithmeticFunction.vonMangoldt mn.2 : ℝ) : ℂ) * (((mn.1 + mn.2 : ℕ) : ℂ)) ^ (-s)
 
-/-- The set consisting of `2` and `1 + ρ` for every nontrivial zeta zero `ρ`. -/
+/-- The set consisting of `2` and `1 + ρ` for every nontrivial zeta zero `ρ`.
+Under RH this is the exact pole set in the continuation half-plane `Re s > 1`. -/
 @[expose] def phi2Poles : Set ℂ := {2} ∪ {s | ∃ ρ ∈ NontrivialZeros, s = 1 + ρ}
 
-/-- The residue assignment `v(2) = 1` and `v(1 + ρ) = -2m(ρ)/ρ`. -/
+/-- The assignment on the RH pole catalogue `phi2Poles`, given by `v(2) = 1`
+and `v(1 + ρ) = -2m(ρ)/ρ`. -/
 @[expose] def HasPhi2Residues (v : ℂ → ℂ) : Prop :=
   v 2 = 1 ∧ ∀ ρ ∈ NontrivialZeros, v (1 + ρ) = -(2 * (zetaMult ρ : ℂ)) / ρ
 
@@ -75,24 +81,26 @@ values and divided by the sum of their entries to the power `s`. Used on `Re s >
 /-- The polynomial `P_j(s) = (s-1)⋯(s-j)`, with the empty product equal to one. -/
 @[expose] def polyP (j : ℕ) (s : ℂ) : ℂ := ∏ l ∈ Finset.Icc 1 j, (s - (l : ℂ))
 
-/-- The set consisting of `r` and `r - 1 + ρ` for every nontrivial zeta zero `ρ`. -/
+/-- The set consisting of `r` and `r - 1 + ρ` for every nontrivial zeta zero `ρ`.
+Under RH and for `r ≥ 2` this is the exact pole set in the continuation half-plane `Re s > r - 1`. -/
 @[expose] def phiRPoles (r : ℕ) : Set ℂ := {(r : ℂ)} ∪ {s | ∃ ρ ∈ NontrivialZeros, s = ((r : ℂ) - 1) + ρ}
 
-/-- The residue assignment `v(r) = 1/(r-1)!` and
-`v(r - 1 + ρ) = -r m(ρ) Γ(ρ)/Γ(ρ + r - 1)`. -/
+/-- The assignment on the RH pole catalogue `phiRPoles r`, given by `v(r) = 1/(r-1)!`
+and `v(r - 1 + ρ) = -r m(ρ) Γ(ρ)/Γ(ρ + r - 1)`. -/
 @[expose] def HasPhiRResidues (r : ℕ) (v : ℂ → ℂ) : Prop :=
   v (r : ℂ) = 1 / ((r - 1).factorial : ℂ) ∧
   ∀ ρ ∈ NontrivialZeros,
     v (((r : ℂ) - 1) + ρ) = -((r : ℂ) * (zetaMult ρ : ℂ)) * Gamma ρ / Gamma (ρ + ((r : ℂ) - 1))
 
-/-- The negative logarithmic derivative `-ζ′/ζ`. -/
+/-- The totalized quotient `-ζ′/ζ`, interpreted as the negative logarithmic derivative
+where ζ is regular and nonzero. -/
 @[expose] def negLogDerivZeta (z : ℂ) : ℂ := -(deriv riemannZeta z / riemannZeta z)
 
 section
 open Real
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- The upward integral along `Re s = σ`, using the real parameter `s = σ + it`. -/
+/-- `I` times the Bochner integral of `t ↦ f(σ + it)` on ℝ. -/
 @[expose] noncomputable def VerticalIntegral (f : ℂ → E) (σ : ℝ) : E :=
     I • ∫ t : ℝ, f (σ + t * I)
 
@@ -111,7 +119,8 @@ namespace Paper2
 @[expose] def Nzero (t : ℝ) : ℝ :=
   ∑ᶠ ρ ∈ {ρ : ℂ | ρ ∈ NontrivialZeros ∧ 0 < ρ.im ∧ ρ.im ≤ t}, (zetaMult ρ : ℝ)
 
-/-- The unit-interval zero count bound `N(t+1) - N(t) ≤ C₁ log(t+3)` for every `t ≥ 0`. -/
+/-- The unit-interval zero count bound `N(t+1) - N(t) ≤ C₁ log(t+3)` for every `t ≥ 0`.
+This is paper (Z1), the local zero-count bound. The asymptotic for `N(t)` is the first conjunct of `Z2`. -/
 @[expose] def RiemannVonMangoldt : Prop :=
   ∃ C₁ : ℝ, ∀ t : ℝ, 0 ≤ t → Nzero (t + 1) - Nzero t ≤ C₁ * Real.log (t + 3)
 
@@ -123,7 +132,8 @@ points where `ζ(z) ≠ 0`. The sum uses zeros within one unit of `Im z` and the
         ∑ᶠ ρ ∈ {ρ : ℂ | ρ ∈ NontrivialZeros ∧ |ρ.im - z.im| ≤ 1}, (zetaMult ρ : ℂ) / (z - ρ)‖ ≤
       C * Real.log |z.im|
 
-/-- At sufficiently large heights `t`, a zero ordinate is within `a / log log log t` of `t`. -/
+/-- The gap bound of paper (Z2). At sufficiently large heights `t`, a zero ordinate
+is within `a / log log log t` of `t`. -/
 @[expose] def LittlewoodGap : Prop :=
   ∃ a : ℝ, ∀ᶠ t in atTop, ∃ ρ ∈ NontrivialZeros,
     |ρ.im - t| < a / Real.log (Real.log (Real.log t))
@@ -131,14 +141,15 @@ points where `ζ(z) ≠ 0`. The sum uses zeros within one unit of `Im z` and the
 /-- The supremum of the real parts of nontrivial zeta zeros. -/
 @[expose] def Bsup : ℝ := sSup (re '' NontrivialZeros)
 
-/-- Conjugation and reflection across the critical line preserve zeros and their multiplicities. -/
+/-- The zero symmetries from §2 of the paper. Conjugation and reflection across the critical
+line preserve zeros and their multiplicities. -/
 @[expose] def Z1 : Prop :=
   ∀ ρ ∈ NontrivialZeros,
     (conj ρ ∈ NontrivialZeros ∧ zetaMult (conj ρ) = zetaMult ρ) ∧
       (1 - conj ρ ∈ NontrivialZeros ∧ zetaMult (1 - conj ρ) = zetaMult ρ)
 
-/-- The Riemann–von Mangoldt asymptotic with logarithmic error, together with the unit-interval
-count bound `RiemannVonMangoldt`. -/
+/-- The first conjunct is the Riemann–von Mangoldt asymptotic with logarithmic error.
+The second is the unit-interval count bound `RiemannVonMangoldt`, which is paper (Z1). -/
 @[expose] def Z2 : Prop :=
   (∃ C : ℝ, ∀ᶠ t in atTop,
       |Nzero t - (t / (2 * Real.pi) * Real.log (t / (2 * Real.pi)) - t / (2 * Real.pi))| ≤
@@ -152,7 +163,7 @@ count bound `RiemannVonMangoldt`. -/
         ∑ᶠ ρ ∈ {ρ : ℂ | ρ ∈ NontrivialZeros ∧ |ρ.im - z.im| ≤ 1}, (zetaMult ρ : ℂ) / (z - ρ)‖ ≤
       C * Real.log |z.im|
 
-/-- The same zero ordinate gap estimate as `LittlewoodGap`, in the H∞ premises. -/
+/-- The same zero ordinate gap estimate as `LittlewoodGap`, paper (Z2), in the H∞ premises. -/
 @[expose] def ZLittlewood : Prop :=
   ∃ a : ℝ, ∀ᶠ t in atTop, ∃ ρ ∈ NontrivialZeros,
     |ρ.im - t| < a / Real.log (Real.log (Real.log t))
@@ -161,7 +172,7 @@ end Paper2
 
 namespace Phi2Proof
 
-/-- The exponential generating sum `∑_n Λ(n)e^{-nt}`, used for positive `t`. -/
+/-- The exponential sum `∑' n, Λ(n) exp(-n*t)`, used for `t > 0`. -/
 @[expose] def FL (t : ℝ) : ℝ := ∑' n : ℕ, ArithmeticFunction.vonMangoldt n * Real.exp (-((n : ℝ) * t))
 
 /-- The difference `FL(t) - 1/t`. -/
@@ -176,13 +187,13 @@ namespace Phi2Proof
 /-- The Mellin integral of `hL²` over `(0, 1]`. -/
 @[expose] def RrL (s : ℂ) : ℂ := ∫ t in Ioc (0 : ℝ) 1, ((hL t ^ 2 : ℝ) : ℂ) * (t : ℂ) ^ (s - 1)
 
-/-- The holomorphic remainder in the RH continuation on `Re s > 1`, in Mellin integral form. -/
+/-- The Mellin formula for the Φ₂ remainder, holomorphic on `Re s > 1` under RH. -/
 @[expose] def Hphi2 (s : ℂ) : ℂ := (E2L s - 2 * e1L (s - 1) + RrL s) * (Gamma s)⁻¹
 
 /-- The meromorphic term `2(-ζ′/ζ)(s-1)/(s-1) - 1/(Γ(s)(s-2))`. -/
 @[expose] def phi2Main (s : ℂ) : ℂ := 2 * negLogDerivZeta (s - 1) / (s - 1) - 1 / (Gamma s * (s - 2))
 
-/-- The RH continuation of Φ₂ given by `phi2Main + Hphi2`. -/
+/-- The formula `phi2Main + Hphi2`, which under RH continues Φ₂ meromorphically to `Re s > 1`. -/
 @[expose] def Phi2c (s : ℂ) : ℂ := phi2Main s + Hphi2 s
 
 /-- The inverse Mellin integrand `t^{-w} Γ(w) (-ζ′/ζ)(w)`. -/
@@ -207,8 +218,9 @@ with denominator `s - ρ - ρ′`. -/
 
 open Paper2
 
-/-- Under RH the explicit Φ₂ continuation agrees with the series and has precisely the
-listed simple poles and nonzero residues. -/
+/-- Under RH, `Phi2c` is meromorphic on `Re s > 1` and equals Φ₂ pointwise on
+`Re s > 2`. At each point of `phi2Poles` it has order `-1` and the nonzero residue specified by
+`HasPhi2Residues`. It is analytic elsewhere in the continuation half-plane. -/
 theorem phi2_continuation (hRH : RiemannHypothesis) :
     MeromorphicOn Phi2c HH ∧ EqOn Phi2c Phi2 (halfPlane 2) ∧
       AnalyticOnNhd ℂ Phi2c (HH \ phi2Poles) ∧
@@ -217,8 +229,13 @@ theorem phi2_continuation (hRH : RiemannHypothesis) :
         ∀ α ∈ phi2Poles, res α ≠ 0 := by
   sorry
 
-/-- The radial limit of `η Hphi2(1 + iτ + η)` is the pair atom divided by `Γ(1 + iτ)`,
-for every real `τ`, including zero. -/
+/-- Under RH, the remainder `Hphi2` is holomorphic on `Re s > 1`. -/
+theorem differentiableOn_Hphi2 (hRH : RiemannHypothesis) : DifferentiableOn ℂ Hphi2 HH := by
+  sorry
+
+/-- Assume RH, `RiemannVonMangoldt`, and `LogDerivZetaLocal`.
+For every real `τ`, including zero, the limit as `η ↓ 0` of `η * Hphi2 (1 + iτ + η)`
+is the pair atom divided by `Γ(1 + iτ)`. -/
 theorem tendsto_eta_Hphi2 (hRH : RiemannHypothesis) (hRvM : RiemannVonMangoldt) (hLD : LogDerivZetaLocal) (τ : ℝ) :
     Tendsto (fun η : ℝ => (η : ℂ) * Hphi2 (1 + τ * I + η)) (𝓝[>] 0)
       (𝓝 (pairAtom τ / Gamma (1 + τ * I))) := by
@@ -236,10 +253,12 @@ open Phi2Proof Paper2
 /-- The coefficient `-r(r-2)` of the term with the shifted logarithmic derivative. -/
 @[expose] def cB (r : ℕ) : ℝ := -((r : ℝ) * ((r : ℝ) - 2))
 
-/-- The coefficient `(r-1)(r-2)/2` of the leading inverse power `t^{-r}`. -/
+/-- The coefficient `(r - 1)(r - 2)/2` of the standalone `t^(-r)` term in the
+decomposition using `FL²` and `FL`. -/
 @[expose] def cA (r : ℕ) : ℝ := ((r : ℝ) - 1) * ((r : ℝ) - 2) / 2
 
-/-- The remainder after removing the terms in `FL²`, `FL` and `t^{-r}` from `FL^r`. -/
+/-- Subtract `cC r * FL t ^ 2 / t ^ (r - 2)`, `cB r * FL t / t ^ (r - 1)`, and
+`cA r / t ^ r` from `FL t ^ r`, with natural exponents. -/
 @[expose] def QR (r : ℕ) (t : ℝ) : ℝ :=
   FL t ^ r - cC r * FL t ^ 2 / t ^ (r - 2) - cB r * FL t / t ^ (r - 1) - cA r / t ^ r
 
@@ -262,11 +281,13 @@ the pole term at `r`, and the Mellin remainder. -/
   ((cB r : ℂ) * Gamma (s - r + 1) * negLogDerivZeta (s - r + 1) + (cA r : ℂ) / (s - r) + KR r s) *
     (Gamma s)⁻¹
 
-/-- The RH continuation of Φ_r built from the shifted Φ₂ continuation and `phiRRest`. -/
+/-- The formula `phiRCoef r s * Phi2c (s - r + 2) + phiRRest r s`, which under RH
+and `r ≥ 2` continues Φ_r meromorphically to `Re s > r - 1`. -/
 @[expose] def PhiRc (r : ℕ) (s : ℂ) : ℂ := phiRCoef r s * Phi2c (s - r + 2) + phiRRest r s
 
-/-- Under RH the explicit Φ_r continuation for `r ≥ 2` agrees with the series and has
-precisely the listed simple poles and nonzero residues. -/
+/-- Under RH and for `r ≥ 2`, `PhiRc r` is meromorphic on `Re s > r - 1`
+and equals Φ_r pointwise on `Re s > r`. At each point of `phiRPoles r` it has order `-1` and the
+nonzero residue specified by `HasPhiRResidues`. It is analytic elsewhere in the continuation half-plane. -/
 theorem phiR_continuation (hRH : RiemannHypothesis) {r : ℕ} (hr : 2 ≤ r) :
     MeromorphicOn (PhiRc r) (halfPlane ((r : ℝ) - 1)) ∧ EqOn (PhiRc r) (PhiR r) (halfPlane r) ∧
       AnalyticOnNhd ℂ (PhiRc r) (halfPlane ((r : ℝ) - 1) \ phiRPoles r) ∧
@@ -275,7 +296,8 @@ theorem phiR_continuation (hRH : RiemannHypothesis) {r : ℕ} (hr : 2 ≤ r) :
         ∀ α ∈ phiRPoles r, res α ≠ 0 := by
   sorry
 
-/-- For nonzero `τ`, the radial limit for the full Φ₂ continuation equals the pair atom
+/-- Assume RH, `RiemannVonMangoldt`, and `LogDerivZetaLocal`.
+For real `τ ≠ 0`, the limit as `η ↓ 0` of `η * Phi2c (1 + iτ + η)` is the pair atom
 divided by `Γ(1 + iτ)`. -/
 theorem tendsto_eta_Phi2c (hRH : RiemannHypothesis) (hRvM : RiemannVonMangoldt) (hLD : LogDerivZetaLocal) {τ : ℝ} (hτ : τ ≠ 0) :
     Tendsto (fun η : ℝ => (η : ℂ) * Phi2c (1 + τ * I + η)) (𝓝[>] 0)
@@ -320,7 +342,8 @@ abbrev C := cauchyT
 /-- The single-zero and leading pole part of the regularized continuation. -/
 @[expose] def M0 (s : ℂ) : ℂ := phi2Main s - 2 * c0 * L s / Gamma s
 
-/-- The explicit H∞ continuation of Φ₂, obtained from the regularized identity. -/
+/-- The right-hand side of the paper's regularized identity. Under `Hinf`, `Z1`, `Z2`,
+`Z3`, and `StirlingStrip`, this formula continues Φ₂ meromorphically to `Re s > 1`. -/
 @[expose] def Phi2cHInf (s : ℂ) : ℂ := M0 s + (C s + A s) / Gamma s
 
 /-- The ordered pairs of nontrivial zeros with sum `s`. -/
@@ -331,8 +354,16 @@ abbrev C := cauchyT
 @[expose] def collisionAtom (s : ℂ) : ℂ :=
   ∑' p : collisionIdx s, zeroCoef p.1.1 * zeroCoef p.1.2
 
-/-- Under H∞ and the displayed estimates, Φ₂ continues meromorphically to `Re s > 1`.
-Every continuation agreeing codiscretely with the series has `Re s = 1` as a natural boundary. -/
+/-- Assume `Hinf`, `Z1`, `Z2`, `Z3`, and `StirlingStrip`.
+The explicit expression `Phi2cHInf` is meromorphic on `Re s > 1` and equals Φ₂ pointwise on `Re s > 2`. -/
+theorem phi2_hinf_continuation (hH : Hinf) (hZ1 : Z1) (hZ2 : Z2) (hZ3 : Z3)
+    (hStir : StirlingStrip) : MeromorphicOn Phi2cHInf HH ∧ EqOn Phi2cHInf Phi2 (halfPlane 2) := by
+  sorry
+
+/-- Assume `Hinf`, `Z1`, `Z2`, `Z3`, `ZLittlewood`, and `StirlingStrip`.
+There is a meromorphic continuation on `Re s > 1` equal to Φ₂ pointwise on `Re s > 2`.
+Every meromorphic function on `Re s > 1` agreeing with Φ₂ codiscretely on `Re s > 2`
+has natural boundary `Re s = 1`. -/
 theorem phi2_hinf_natural_boundary (hH : Hinf) (hZ1 : Z1) (hZ2 : Z2) (hZ3 : Z3) (hL : ZLittlewood)
     (hStir : StirlingStrip) :
     (∃ F : ℂ → ℂ, MeromorphicOn F HH ∧ EqOn F Phi2 (halfPlane 2)) ∧
@@ -340,8 +371,10 @@ theorem phi2_hinf_natural_boundary (hH : Hinf) (hZ1 : Z1) (hZ2 : Z2) (hZ3 : Z3) 
       IsNaturalBoundary F HH lineOne) := by
   sorry
 
-/-- For each `r ≥ 2` under the same hypotheses, Φ_r continues meromorphically to
-`Re s > r - 1`. Every codiscretely agreeing continuation has that line as a natural boundary. -/
+/-- Assume `Hinf`, `Z1`, `Z2`, `Z3`, `ZLittlewood`, and `StirlingStrip`.
+For `r ≥ 2`, there is a meromorphic continuation on `Re s > r - 1` equal to Φ_r pointwise on
+`Re s > r`. Every meromorphic function on `Re s > r - 1` agreeing with Φ_r codiscretely on
+`Re s > r` has natural boundary `Re s = r - 1`. -/
 theorem phiR_hinf_natural_boundary (hH : Hinf) (hZ1 : Z1) (hZ2 : Z2) (hZ3 : Z3) (hL : ZLittlewood)
     (hStir : StirlingStrip) {r : ℕ} (hr : 2 ≤ r) :
     (∃ F : ℂ → ℂ, MeromorphicOn F (halfPlane ((r : ℝ) - 1)) ∧ EqOn F (PhiR r) (halfPlane r)) ∧
@@ -350,8 +383,10 @@ theorem phiR_hinf_natural_boundary (hH : Hinf) (hZ1 : Z1) (hZ2 : Z2) (hZ3 : Z3) 
       IsNaturalBoundary F (halfPlane ((r : ℝ) - 1)) (lineAt ((r : ℝ) - 1))) := by
   sorry
 
-/-- No meromorphic function on a disc centred on `Re s = 1` agrees with the Φ₂
-continuation at every analytic point of the right half-disc. -/
+/-- Assume `Hinf`, `Z1`, `Z2`, `Z3`, `ZLittlewood`, and `StirlingStrip`.
+Let `F` be meromorphic on `Re s > 1` and equal to Φ₂ pointwise on `Re s > 2`.
+No meromorphic function on a positive-radius disc centred at `1 + iτ` for real `τ` agrees with
+`F` at every analytic point of `F` in the right half-disc. -/
 theorem phi2_hinf_natural_boundary_classical (hH : Hinf) (hZ1 : Z1) (hZ2 : Z2) (hZ3 : Z3) (hL : ZLittlewood)
     (hStir : StirlingStrip) (F : ℂ → ℂ) (hF : MeromorphicOn F HH) (hFΦ : EqOn F Phi2 (halfPlane 2))
     (τ ε : ℝ) (hε : 0 < ε) :
@@ -359,8 +394,10 @@ theorem phi2_hinf_natural_boundary_classical (hH : Hinf) (hZ1 : Z1) (hZ2 : Z2) (
       ∀ s ∈ ball (1 + τ * I) ε ∩ HH, AnalyticAt ℂ F s → g s = F s := by
   sorry
 
-/-- For `r ≥ 2`, no meromorphic function on a disc centred on `Re s = r - 1` agrees
-with the Φ_r continuation at every analytic point of the right half-disc. -/
+/-- Assume `Hinf`, `Z1`, `Z2`, `Z3`, `ZLittlewood`, and `StirlingStrip`.
+For `r ≥ 2`, let `F` be meromorphic on `Re s > r - 1` and equal to Φ_r pointwise on `Re s > r`.
+No meromorphic function on a positive-radius disc centred at `r - 1 + iτ` for real `τ` agrees
+with `F` at every analytic point of `F` in the right half-disc. -/
 theorem phiR_hinf_natural_boundary_classical (hH : Hinf) (hZ1 : Z1) (hZ2 : Z2) (hZ3 : Z3) (hL : ZLittlewood)
     (hStir : StirlingStrip) {r : ℕ} (hr : 2 ≤ r) (F : ℂ → ℂ)
     (hF : MeromorphicOn F (halfPlane ((r : ℝ) - 1))) (hFΦ : EqOn F (PhiR r) (halfPlane r))
@@ -369,9 +406,10 @@ theorem phiR_hinf_natural_boundary_classical (hH : Hinf) (hZ1 : Z1) (hZ2 : Z2) (
       ∀ s ∈ ball ((r : ℂ) - 1 + τ * I) ε ∩ halfPlane ((r : ℝ) - 1), AnalyticAt ℂ F s → g s = F s := by
   sorry
 
-/-- If a nontrivial zero lies off the critical line, `1/2 < B < 1` and finitely many
-zeros, at least one, attain `B`. The displayed positive atom gives the positive residue
-of the simple pole of `Phi2cHInf` at `2B`. -/
+/-- Assume `Hinf`, `Z1`, `Z2`, `Z3`, `StirlingStrip`, and `ZetaNoZeroIoo`.
+If a nontrivial zero lies off the critical line, `1/2 < B < 1` and a nonempty finite set of zeros
+attains `B`. The displayed atom at `2B` is positive and gives the positive residue of the explicit
+expression `Phi2cHInf`, which has order `-1` and fails to be analytic at `2B`. -/
 theorem phi2_hinf_pole_twoBsup (hH : Hinf) (hZ1 : Z1) (hZ2 : Z2) (hZ3 : Z3) (hStir : StirlingStrip)
     (hζ : ZetaNoZeroIoo) (hoff : ∃ ρ ∈ NontrivialZeros, ρ.re ≠ 1 / 2) :
     (1 / 2 < Bsup ∧ Bsup < 1) ∧
@@ -389,7 +427,9 @@ theorem phi2_hinf_pole_twoBsup (hH : Hinf) (hZ1 : Z1) (hZ2 : Z2) (hZ3 : Z3) (hSt
     ¬ AnalyticAt ℂ Phi2cHInf (2 * (Bsup : ℂ)) := by
   sorry
 
-/-- The pole, atom and residue statement at `2B`, with real zeta nonvanishing discharged. -/
+/-- Assume `Hinf`, `Z1`, `Z2`, `Z3`, and `StirlingStrip`, and that a nontrivial zero lies off
+the critical line. This is the pole, atom and residue statement for `Phi2cHInf` at `2B`, with real
+zeta nonvanishing discharged. -/
 theorem phi2_hinf_pole_twoBsup' (hH : Hinf) (hZ1 : Z1) (hZ2 : Z2) (hZ3 : Z3) (hStir : StirlingStrip)
     (hoff : ∃ ρ ∈ NontrivialZeros, ρ.re ≠ 1 / 2) :
     (1 / 2 < Bsup ∧ Bsup < 1) ∧
@@ -407,8 +447,9 @@ theorem phi2_hinf_pole_twoBsup' (hH : Hinf) (hZ1 : Z1) (hZ2 : Z2) (hZ3 : Z3) (hS
     ¬ AnalyticAt ℂ Phi2cHInf (2 * (Bsup : ℂ)) := by
   sorry
 
-/-- Every codiscretely agreeing continuation of Φ₂ has the same residue and order
-`-1` at `2B` when a nontrivial zero lies off the critical line. -/
+/-- Assume `Hinf`, `Z1`, `Z2`, `Z3`, `StirlingStrip`, and `ZetaNoZeroIoo`, and that a
+nontrivial zero lies off the critical line. If `MeromorphicOn F HH` and `F` agrees with Φ₂ codiscretely
+on `Re s > 2`, then `F` has the same residue as `Phi2cHInf` and order `-1` at `2B`. -/
 theorem phi2_hinf_pole_twoBsup_of_continuation (hH : Hinf) (hZ1 : Z1) (hZ2 : Z2) (hZ3 : Z3)
     (hStir : StirlingStrip) (hζ : ZetaNoZeroIoo) (hoff : ∃ ρ ∈ NontrivialZeros, ρ.re ≠ 1 / 2)
     (F : ℂ → ℂ) (hF : MeromorphicOn F HH) (hFΦ : F =ᶠ[codiscreteWithin (halfPlane 2)] Phi2) :
@@ -416,21 +457,24 @@ theorem phi2_hinf_pole_twoBsup_of_continuation (hH : Hinf) (hZ1 : Z1) (hZ2 : Z2)
     meromorphicOrderAt F (2 * (Bsup : ℂ)) = ((-1 : ℤ) : WithTop ℤ) := by
   sorry
 
-/-- RH is equivalent to analyticity of the explicit H∞ continuation at each real
-point of `(1, 2)`. -/
+/-- Assume `Hinf`, `Z1`, `Z2`, `Z3`, `StirlingStrip`, and `ZetaNoZeroIoo`.
+RH is equivalent to `AnalyticAt ℂ Phi2cHInf x` at every real `x` in `(1, 2)`. -/
 theorem phi2_hinf_rh_iff_no_real_pole (hH : Hinf) (hZ1 : Z1) (hZ2 : Z2) (hZ3 : Z3)
     (hStir : StirlingStrip) (hζ : ZetaNoZeroIoo) :
     RiemannHypothesis ↔ ∀ x : ℝ, 1 < x → x < 2 → AnalyticAt ℂ Phi2cHInf x := by
   sorry
 
-/-- The RH criterion for the explicit continuation, with real zeta nonvanishing discharged. -/
+/-- Assume `Hinf`, `Z1`, `Z2`, `Z3`, and `StirlingStrip`.
+RH is equivalent to `AnalyticAt ℂ Phi2cHInf x` at every real `x` in `(1, 2)`, with real zeta
+nonvanishing discharged. -/
 theorem phi2_hinf_rh_iff_no_real_pole' (hH : Hinf) (hZ1 : Z1) (hZ2 : Z2) (hZ3 : Z3)
     (hStir : StirlingStrip) :
     RiemannHypothesis ↔ ∀ x : ℝ, 1 < x → x < 2 → AnalyticAt ℂ Phi2cHInf x := by
   sorry
 
-/-- For every codiscretely agreeing continuation of Φ₂, RH is equivalent to having
-nonnegative meromorphic order at every real point of `(1, 2)`. -/
+/-- Assume `Hinf`, `Z1`, `Z2`, `Z3`, `StirlingStrip`, and `ZetaNoZeroIoo`.
+If `MeromorphicOn F HH` and `F` agrees with Φ₂ codiscretely on `Re s > 2`, then RH is equivalent to
+`F` having nonnegative meromorphic order at every real point of `(1, 2)`. -/
 theorem phi2_hinf_rh_iff_no_real_pole_of_continuation (hH : Hinf) (hZ1 : Z1) (hZ2 : Z2) (hZ3 : Z3)
     (hStir : StirlingStrip) (hζ : ZetaNoZeroIoo)
     (F : ℂ → ℂ) (hF : MeromorphicOn F HH) (hFΦ : F =ᶠ[codiscreteWithin (halfPlane 2)] Phi2) :
@@ -441,9 +485,10 @@ end Phi2HInf
 
 open Paper2
 
-/-- Under RH and the three classical estimates, Φ₂ has a continuation with the indicated
-simple poles and nonzero residues, and every codiscretely agreeing continuation has natural boundary
-`Re s = 1`. -/
+/-- Assume RH, `RiemannVonMangoldt`, `LogDerivZetaLocal`, and `LittlewoodGap`.
+There is a meromorphic continuation on `Re s > 1` that equals Φ₂ pointwise on `Re s > 2` and
+has the indicated simple poles and nonzero residues. Every meromorphic function on `Re s > 1`
+agreeing with Φ₂ codiscretely on `Re s > 2` has natural boundary `Re s = 1`. -/
 theorem phi2_natural_boundary (hRH : RiemannHypothesis) (hRvM : RiemannVonMangoldt) (hLD : LogDerivZetaLocal) (hL : LittlewoodGap) :
     (∃ F : ℂ → ℂ, MeromorphicOn F HH ∧ EqOn F Phi2 (halfPlane 2) ∧
       AnalyticOnNhd ℂ F (HH \ phi2Poles) ∧
@@ -454,16 +499,20 @@ theorem phi2_natural_boundary (hRH : RiemannHypothesis) (hRvM : RiemannVonMangol
       IsNaturalBoundary F HH lineOne) := by
   sorry
 
-/-- In the retained RH formulation, agreement at every point of the right half-disc
-is impossible for any meromorphic extension across `Re s = 1`. -/
+/-- Assume RH, `RiemannVonMangoldt`, `LogDerivZetaLocal`, and `LittlewoodGap`.
+Let `F` be meromorphic on `Re s > 1` and equal to Φ₂ pointwise on `Re s > 2`.
+No meromorphic function on a positive-radius disc centred at `1 + iτ` for real `τ` agrees with
+`F` pointwise on the entire right half-disc. -/
 theorem phi2_natural_boundary_classical (hRH : RiemannHypothesis) (hRvM : RiemannVonMangoldt)
     (hLD : LogDerivZetaLocal) (hL : LittlewoodGap) (F : ℂ → ℂ) (hF : MeromorphicOn F HH)
     (hFΦ : EqOn F Phi2 (halfPlane 2)) (τ r : ℝ) (hr : 0 < r) :
     ¬ ∃ g : ℂ → ℂ, MeromorphicOn g (ball (1 + τ * I) r) ∧ EqOn g F (ball (1 + τ * I) r ∩ HH) := by
   sorry
 
-/-- Under RH and the three classical estimates, Φ_r for `r ≥ 2` has the indicated simple
-poles and nonzero residues. Every codiscretely agreeing continuation has natural boundary `Re s = r - 1`. -/
+/-- Assume RH, `RiemannVonMangoldt`, `LogDerivZetaLocal`, and `LittlewoodGap`.
+For `r ≥ 2`, there is a meromorphic continuation on `Re s > r - 1` that equals Φ_r pointwise on
+`Re s > r` and has the indicated simple poles and nonzero residues. Every meromorphic function
+on `Re s > r - 1` agreeing with Φ_r codiscretely on `Re s > r` has natural boundary `Re s = r - 1`. -/
 theorem phiR_natural_boundary (hRH : RiemannHypothesis) (hRvM : RiemannVonMangoldt) (hLD : LogDerivZetaLocal) (hL : LittlewoodGap) {r : ℕ}
     (hr : 2 ≤ r) :
     (∃ F : ℂ → ℂ, MeromorphicOn F (halfPlane ((r : ℝ) - 1)) ∧ EqOn F (PhiR r) (halfPlane r) ∧
@@ -475,8 +524,10 @@ theorem phiR_natural_boundary (hRH : RiemannHypothesis) (hRvM : RiemannVonMangol
       IsNaturalBoundary F (halfPlane ((r : ℝ) - 1)) (lineAt ((r : ℝ) - 1))) := by
   sorry
 
-/-- In the retained RH formulation for Φ_r, agreement at every point of the right
-half-disc is impossible for any meromorphic extension across `Re s = r - 1`. -/
+/-- Assume RH, `RiemannVonMangoldt`, `LogDerivZetaLocal`, and `LittlewoodGap`.
+For `r ≥ 2`, let `F` be meromorphic on `Re s > r - 1` and equal to Φ_r pointwise on `Re s > r`.
+No meromorphic function on a positive-radius disc centred at `r - 1 + iτ` for real `τ` agrees
+with `F` pointwise on the entire right half-disc. -/
 theorem phiR_natural_boundary_classical (hRH : RiemannHypothesis) (hRvM : RiemannVonMangoldt) (hLD : LogDerivZetaLocal) (hL : LittlewoodGap)
     {r : ℕ} (hr : 2 ≤ r) (F : ℂ → ℂ) (hF : MeromorphicOn F (halfPlane ((r : ℝ) - 1)))
     (hFΦ : EqOn F (PhiR r) (halfPlane r)) (τ ε : ℝ) (hε : 0 < ε) :
@@ -484,8 +535,11 @@ theorem phiR_natural_boundary_classical (hRH : RiemannHypothesis) (hRvM : Rieman
       EqOn g F (ball ((r : ℂ) - 1 + τ * I) ε ∩ halfPlane ((r : ℝ) - 1)) := by
   sorry
 
-/-- The specialization at `r = 2`, with the continuation, residues and boundary
-as expressed in the notation for Φ_r. -/
+/-- Assume RH, `RiemannVonMangoldt`, `LogDerivZetaLocal`, and `LittlewoodGap`.
+There is a meromorphic continuation on `Re s > 1` that equals `PhiR 2` pointwise on `Re s > 2`
+and has the simple poles and nonzero residues given by `phiRPoles 2` and `HasPhiRResidues 2`.
+Every meromorphic function on `Re s > 1` agreeing with `PhiR 2` codiscretely on `Re s > 2`
+has natural boundary `Re s = 1`. -/
 theorem phiR_natural_boundary_two (hRH : RiemannHypothesis) (hRvM : RiemannVonMangoldt) (hLD : LogDerivZetaLocal) (hL : LittlewoodGap) :
     (∃ F : ℂ → ℂ, MeromorphicOn F (halfPlane (((2 : ℕ) : ℝ) - 1)) ∧ EqOn F (PhiR 2) (halfPlane ((2 : ℕ) : ℝ)) ∧
       AnalyticOnNhd ℂ F (halfPlane (((2 : ℕ) : ℝ) - 1) \ phiRPoles 2) ∧
@@ -497,8 +551,9 @@ theorem phiR_natural_boundary_two (hRH : RiemannHypothesis) (hRvM : RiemannVonMa
       IsNaturalBoundary F (halfPlane (((2 : ℕ) : ℝ) - 1)) (lineAt (((2 : ℕ) : ℝ) - 1))) := by
   sorry
 
-/-- Under RH, obstruction to extension at `r - 1 + iτ` for any codiscretely agreeing
-Φ_r continuation is equivalent to obstruction at `1 + iτ` for the explicit Φ₂ continuation. -/
+/-- Under RH and for `r ≥ 2`, let `F` be meromorphic on `Re s > r - 1` and agree with Φ_r
+codiscretely on `Re s > r`. For every real `τ`, the local codiscrete meromorphic-extension obstruction
+for `F` at `r - 1 + iτ` is equivalent to that for `Phi2c` at `1 + iτ`. -/
 theorem phiR_singular_iff (hRH : RiemannHypothesis) {r : ℕ} (hr : 2 ≤ r) (F : ℂ → ℂ)
     (hF : MeromorphicOn F (halfPlane ((r : ℝ) - 1))) (hFΦ : F =ᶠ[codiscreteWithin (halfPlane r)] PhiR r)
     (τ : ℝ) :
@@ -506,8 +561,9 @@ theorem phiR_singular_iff (hRH : RiemannHypothesis) {r : ℕ} (hr : 2 ≤ r) (F 
       NoMeromorphicExtensionAt Phi2Proof.Phi2c HH (1 + τ * I) := by
   sorry
 
-/-- For `r ≥ 3) under RH, the shifted zeta, logarithmic derivative and Φ₂ terms give
-Φ_r up to a remainder holomorphic on `Re s > r - 3/2` and bounded on each indicated half-strip. -/
+/-- Under RH and for `r ≥ 3`, on `Re s > r` the displayed shifted zeta, logarithmic derivative,
+and Φ₂ terms sum to Φ_r up to a remainder holomorphic on `Re s > r - 3/2`. For every `a > r - 3/2`
+and real `T`, the remainder is bounded on `Re s ≥ a`, `T ≤ Im s ≤ T + 1`. -/
 theorem phiR_reduction (hRH : RiemannHypothesis) {r : ℕ} (hr : 3 ≤ r) :
     ∃ R : ℂ → ℂ, DifferentiableOn ℂ R (halfPlane ((r : ℝ) - 3 / 2)) ∧
       (∀ a : ℝ, (r : ℝ) - 3 / 2 < a → ∀ T : ℝ, ∃ M : ℝ,
@@ -519,7 +575,8 @@ theorem phiR_reduction (hRH : RiemannHypothesis) {r : ℕ} (hr : 3 ≤ r) :
           ((r.choose 2 : ℕ) : ℂ) / polyP (r - 2) s * Phi2 (s - r + 2) + R s := by
   sorry
 
-/-- For `r ≥ 2` and nonzero `τ`, the radial limit of the weighted Φ_r continuation
+/-- Assume RH, `RiemannVonMangoldt`, and `LogDerivZetaLocal`.
+For `r ≥ 2` and real `τ ≠ 0`, the limit as `η ↓ 0` of `η * PhiRc r (r - 1 + iτ + η)`
 is `C(r,2)` times the pair atom divided by `Γ(r - 1 + iτ)`. -/
 theorem phiR_radial_limit (hRH : RiemannHypothesis) (hRvM : RiemannVonMangoldt) (hLD : LogDerivZetaLocal) {r : ℕ} (hr : 2 ≤ r) {τ : ℝ}
     (hτ : τ ≠ 0) :

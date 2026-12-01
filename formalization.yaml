@@ -5,15 +5,16 @@ project:
   name: "Natural boundaries of the Goldbach generating series"
   description: >-
     For each integer r ≥ 2, Φ_r is the Dirichlet series for ordered r-fold sums
-    weighted by the von Mangoldt function. Under H∞, which bounds the number of
-    nontrivial zeta zeros to the right of each fixed line Re s = 1/2 + δ for
-    δ > 0, and explicit estimates for zeta zeros and the Gamma function, Φ_r
+    weighted by the von Mangoldt function. Assume H∞, meaning that for every
+    δ > 0 only finitely many nontrivial zeta zeros have Re ρ > 1/2 + δ, together
+    with zero symmetry and the stated estimates for zeta and Gamma. Then Φ_r
     continues meromorphically to Re s > r − 1 and has a natural boundary on
-    Re s = r − 1. Under H∞ and the stated inputs, a zero off the critical line
-    forces a simple real pole of Φ₂ at twice the supremum of the real parts of
-    the zeros, with an explicit positive residue. Absence of real poles in
-    (1, 2) characterizes RH under those inputs. The retained RH development
-    identifies the simple poles and residues in the continuation half-plane
+    Re s = r − 1. Under H∞ and Theorem C's inputs, which omit the gap bound,
+    a zero off the critical line forces a simple real pole of Φ₂ at twice the
+    supremum of the real parts of the zeros, with an explicit positive residue.
+    Absence of real poles in (1, 2) characterizes RH under those inputs.
+    Some Lean signatures state real-zeta nonvanishing as an explicit premise proved in the library.
+    The retained RH development identifies the simple poles and residues in the continuation half-plane
     and gives a reduction to Φ₂ and radial limits under the stated hypotheses.
   authors:
     - name: "Louis P. Slothouber"
@@ -35,8 +36,9 @@ sources:
     relationship: formalizes
     note: >-
       Zenodo DOI 10.5281/zenodo.24483697. Theorem A gives the H∞ boundary results,
-      Theorem C gives the real pole and RH criterion, and Corollary B and
-      Section 7 give the RH results. Section 10 describes the classical forms.
+      and Theorem C gives the real pole and RH criterion. Corollary B gives the
+      RH results. Section 7 develops the H∞ reduction. The registry also includes
+      a separate RH reduction. Section 10 describes the classical forms.
   - title: "The Theory of the Riemann Zeta-Function"
     authors: ["E. C. Titchmarsh"]
     contributors:
@@ -61,13 +63,17 @@ status:
     logarithmic-derivative expansion, Littlewood's gap bound and a uniform
     Stirling estimate. The real-pole and RH criterion results omit the gap bound.
     Some versions explicitly take real zeta nonvanishing, which the library proves.
-    The RH natural-boundary results use RH with the local zero count, local
-    logarithmic-derivative expansion and gap bound. Their continuation and
-    pole catalogues need RH alone. The radial limits use RH and the first two
-    classical zeta estimates. The full-continuation radial limits require a
-    nonzero ordinate, while the Φ₂ remainder limit also holds at zero.
-    Classical facts missing from Mathlib enter as proposition-valued hypotheses.
+    The standalone continuation and pole-catalogue theorems phi2_continuation
+    and phiR_continuation take RH as their only analytic hypothesis. The bundled
+    RH natural-boundary theorems also take all three stated zeta estimates,
+    the local zero-count bound, the local logarithmic-derivative expansion and
+    the gap bound. The radial limits use RH, the local zero-count bound and
+    the local logarithmic-derivative expansion. The full-continuation radial
+    limits require a nonzero ordinate, while the Φ₂ remainder limit also holds at zero.
+    The registry signatures carry the classical inputs named above as proposition-valued hypotheses.
     The paper's written unconditional consequence is outside the formalized scope.
+    Sorry and axiom counts refer to the proved Solution declarations. Challenge
+    contains the statement stubs.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -87,8 +93,10 @@ automation:
 fidelity:
   divergences: >-
     The H∞ statements take zero symmetry and the full Z2 count premise, including
-    its unused asymptotic conjunct. The retained RH proofs use the original
-    RH route, while the paper also gives a derivation using the H∞ machinery.
+    its unused asymptotic conjunct. Theorem C signatures retain StirlingStrip.
+    Section 10 explains that the formal proof of C passes it through
+    continuation-lemma signatures that do not use it. The retained RH proofs use
+    the original RH route, while the paper also gives a derivation using the H∞ machinery.
     The retained RH classical corollaries test agreement at every point of
     the right half-disc. The H∞ classical statements test agreement at every
     analytic point there. The README gives the correspondence and the exact
@@ -110,31 +118,77 @@ alignment:
       lean: "Phi2Palomar.Phi2HInf.phi2_hinf_natural_boundary"
       module: "Solution"
       status: "proved"
-      note: "Conditional continuation and boundary for the double series."
+      note: "Conditional continuation and codiscrete boundary clause for the double series."
+    - source: "Theorem A(ii), analytic-point formulation"
+      lean: "Phi2Palomar.Phi2HInf.phi2_hinf_natural_boundary_classical"
+      module: "Solution"
+      status: "proved"
+      note: "Tests agreement at each analytic point of the continuation in the right half-disc."
     - source: "Theorem A(iii)"
       lean: "Phi2Palomar.Phi2HInf.phiR_hinf_natural_boundary"
       module: "Solution"
       status: "proved"
-      note: "Conditional continuation and boundary for the ordered r-fold series."
+      note: "Conditional continuation and codiscrete boundary clause for the ordered r-fold series."
+    - source: "Theorem A(iii), analytic-point boundary formulation"
+      lean: "Phi2Palomar.Phi2HInf.phiR_hinf_natural_boundary_classical"
+      module: "Solution"
+      status: "proved"
+      note: "For r ≥ 2, tests agreement at each analytic point of the continuation in the right half-disc."
     - source: "Theorem C(i)"
       lean: "Phi2Palomar.Phi2HInf.phi2_hinf_pole_twoBsup"
       module: "Solution"
       status: "proved"
-      note: "Positive residue at the simple pole at 2B when a zero lies off the critical line."
+      note: "Positive residue at the simple pole of the explicit expression Phi2cHInf at 2B when a zero lies off the critical line."
+    - source: "Proposition 4.2(b) / Theorem A(i), explicit continuation"
+      lean: "Phi2Palomar.Phi2HInf.phi2_hinf_continuation"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Corresponds to Proposition 4.2(b). Under Hinf, Z1, Z2, Z3 and StirlingStrip,
+        Phi2cHInf is meromorphic on Re s > 1 and equals Φ₂ pointwise on Re s > 2.
+        This identifies the explicit continuation used in the Theorem C(i) pole statement.
+    - source: "Theorem C(i), transfer to a continuation"
+      lean: "Phi2Palomar.Phi2HInf.phi2_hinf_pole_twoBsup_of_continuation"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Assume Hinf, Z1, Z2, Z3, StirlingStrip, ZetaNoZeroIoo and a nontrivial zero off the critical line.
+        Every F meromorphic on Re s > 1 and agreeing codiscretely with Φ₂ on Re s > 2 has order −1 and residue ν(2B)/Γ(2B) at 2B.
     - source: "Theorem C(ii)"
       lean: "Phi2Palomar.Phi2HInf.phi2_hinf_rh_iff_no_real_pole_of_continuation"
       module: "Solution"
       status: "proved"
-      note: "RH criterion for any continuation agreeing off a relatively discrete set."
+      note: >-
+        Under Hinf, Z1, Z2, Z3, StirlingStrip and ZetaNoZeroIoo, for every F meromorphic on Re s > 1
+        and agreeing with Φ₂ on Re s > 2 outside a set with no accumulation point in that half-plane,
+        RH is equivalent to nonnegative meromorphic order at every real x in (1, 2).
     - source: "Corollary B(i)–(ii)"
       lean: "Phi2Palomar.phi2_natural_boundary"
       module: "Solution"
       status: "proved"
       note: "Retained RH result for Φ₂, with its exact pole and residue catalogue."
-    - source: "Corollary B(iv)"
+    - source: "Corollary B(iii), holomorphy"
+      lean: "Phi2Palomar.Phi2Proof.differentiableOn_Hphi2"
+      module: "Solution"
+      status: "proved"
+      note: "Under RH, Hphi2 is complex differentiable on the open half-plane Re s > 1."
+    - source: "Corollary B(iii), radial-limit clause"
+      lean: "Phi2Palomar.Phi2Proof.tendsto_eta_Hphi2"
+      module: "Solution"
+      status: "proved"
+      note: "Under RH, the local zero-count bound and the local logarithmic-derivative expansion, the signature gives the weighted Hphi2 radial limit for every real τ, including zero."
+    - source: "Corollary B(iv), continuation and pole catalogue"
       lean: "Phi2Palomar.phiR_natural_boundary"
       module: "Solution"
       status: "proved"
-      note: "Retained RH result for Φ_r, with its exact pole and residue catalogue."
+      note: "Retained RH continuation for Φ_r with its exact pole and residue catalogue. The natural boundary is an additional conclusion."
+    - source: "Corollary B(iv), radial limit"
+      lean: "Phi2Palomar.phiR_radial_limit"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For r ≥ 2 and τ ≠ 0 under RH, the local zero-count bound and the local
+        logarithmic-derivative expansion. Phi2Palomar.PhiRProof.phiR_continuation
+        identifies the explicit PhiRc r in the limit with the series on Re s > r.
 
 acknowledgements: "Lean, Mathlib and PrimeNumberTheoremAnd provide the libraries used by the development."
