@@ -1,4 +1,6 @@
-import Phi2NB.PhiR.Fill.BCommon
+module
+
+public import Phi2NB.PhiR.Fill.BCommon
 
 /-!
 # `analyticAt_phiRRest_line` (step M5)
@@ -8,6 +10,8 @@ off the real axis, so `Γ` is analytic there (`fillB_analyticAt_Gamma_of_im_ne_z
 (`iτ ≠ 1`, `ζ(iτ) ≠ 0`); `s₀ - r = -1 + iτ ≠ 0`; `K_r` is holomorphic on `σ > r - 3/2 ∋ s₀` (`differentiableOn_KR`,
 RH); `1/Γ` is entire.
 -/
+
+public section
 
 noncomputable section
 

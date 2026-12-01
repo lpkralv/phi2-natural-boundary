@@ -1,6 +1,10 @@
-import Phi2NB.Phi2.Fill.ACommon
+module
+
+public import Phi2NB.Phi2.Fill.ACommon
 
 /-! The `Φ₂` identity; the proof is `FillA.phi2_identity'` in `Phi2/Fill/ACommon.lean`. -/
+
+public section
 
 noncomputable section
 

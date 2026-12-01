@@ -1,14 +1,18 @@
-import Phi2NB.Phi2.Proof.M3Radial
-import Phi2NB.Phi2.Fill.pairAtom_neg
-import Phi2NB.Phi2.Fill.pairAtom_eq_two_tsum
-import Phi2NB.Phi2.Fill.Aidx_bin_le
-import Phi2NB.Phi2.Fill.sum_bKer_ne_zero
+module
+
+public import Phi2NB.Phi2.Proof.M3Radial
+public import Phi2NB.Phi2.Fill.pairAtom_neg
+public import Phi2NB.Phi2.Fill.pairAtom_eq_two_tsum
+public import Phi2NB.Phi2.Fill.Aidx_bin_le
+public import Phi2NB.Phi2.Fill.sum_bKer_ne_zero
 
 /-! The non-cancellation lemma: `pairAtom_ne_zero_of_large`. `K` from `Aidx_bin_le`, `U` from
 `sum_bKer_ne_zero`, `H = max Y U`. For `τ > 0`: `pairAtom_eq_two_tsum`, then `sum_bKer_ne_zero` on `A_τ` with
 `u₀ = min A_τ` (non-empty from a pair; the minimum exists because the part of `A_τ` below any point is a finite union
 of unit fibres; every `u ∈ A_τ` exceeds `H ≥ U`, being the modulus of an ordinate of the pair `(ρ + iτ, ρ̄)`). For
 `τ < 0`: `pairAtom_neg`, and conjugation `(ρ, ρ') ↦ (ρ̄, ρ̄')` carries `pairIdx τ` to `pairIdx (-τ)`. -/
+
+public section
 
 noncomputable section
 

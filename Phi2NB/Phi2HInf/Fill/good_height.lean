@@ -1,11 +1,15 @@
-import Phi2NB.PhiR.Statement
-import Phi2NB.HInfSupport.Paper2.Defs
-import Phi2NB.HInfSupport.Paper2.M5.Fill.QCommon
-import Phi2NB.HInfSupport.Paper2.M5.Fill.exists_sep_height
-import Phi2NB.Phi2HInf.Fill.negative_line
+module
+
+public import Phi2NB.PhiR.Statement
+public import Phi2NB.HInfSupport.Paper2.Defs
+public import Phi2NB.HInfSupport.Paper2.M5.Fill.QCommon
+public import Phi2NB.HInfSupport.Paper2.M5.Fill.exists_sep_height
+public import Phi2NB.Phi2HInf.Fill.negative_line
 
 /-! Extracted for v1.2 from `GoldbachBoundaries.Phi2HInf.Fill.good_height`.
 Shared v1.1 declarations are imported; source helpers taking full `Z2` use the suffix `_fullZ2`. -/
+
+public section
 
 noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics ComplexConjugate

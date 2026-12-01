@@ -1,7 +1,11 @@
-import Phi2NB.PhiR.Statement
+module
+
+public import Phi2NB.Defs
 
 /-! Extracted for v1.2 from `GoldbachBoundaries.Statements`.
 Shared v1.1 declarations are imported; source helpers taking full `Z2` use the suffix `_fullZ2`. -/
+
+public section
 
 noncomputable section
 

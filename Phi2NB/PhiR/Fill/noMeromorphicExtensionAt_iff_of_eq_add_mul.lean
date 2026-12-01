@@ -1,7 +1,11 @@
-import Phi2NB.PhiR.Proof.Defs
+module
+
+public import Phi2NB.Defs
 
 /-! `noMeromorphicExtensionAt_iff_of_eq_add_mul` (step M3). `F = D + f·H` with `D` meromorphic and `f` analytic
 non-zero near `z₀` ⟹ `F` extends across `z₀` iff `H` does. -/
+
+public section
 
 noncomputable section
 

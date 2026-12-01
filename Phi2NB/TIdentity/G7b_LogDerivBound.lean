@@ -1,5 +1,7 @@
-import Phi2NB.TIdentity.Basic
-import Mathlib.Analysis.Complex.BorelCaratheodory
+module
+
+public import Mathlib
+public import Mathlib.Analysis.Complex.BorelCaratheodory
 
 /-!
 # Logarithmic-derivative bound from Borel–Carathéodory
@@ -16,6 +18,8 @@ circle of radius `r' = (R+r)/2` and Borel–Carathéodory there: `4A(R+r)²/(R-r
 With `J` a logarithm of `f(z₀ + ·)/f(z₀)`, `Re J = log|f| - log|f z₀| ≤ log M = A > 0` (as
 `M > 1`), and `J' = f'/f`. This is exactly the constant in the statement, `16 log M R²/(R-r)³`.
 -/
+
+public section
 
 noncomputable section
 

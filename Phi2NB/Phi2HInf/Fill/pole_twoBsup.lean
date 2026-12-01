@@ -1,19 +1,23 @@
-import Phi2NB.PhiR.Statement
-import Phi2NB.HInfSupport.Paper2.Defs
-import Phi2NB.HInfSupport.Paper2.M1.Fill.BCommon
-import Phi2NB.HInfSupport.Paper2.M1.Skeleton
-import Phi2NB.HInfSupport.Paper2.M2.Fill.Binf_eq_half_of_Hinf
-import Phi2NB.HInfSupport.Statements
-import Phi2NB.Phi2HInf.Defs
-import Phi2NB.Phi2HInf.Fill.analyticOn_M0_strip
-import Phi2NB.Phi2HInf.Fill.hasResidue_C
-import Phi2NB.Phi2HInf.Fill.phi2_hinf_continuation
-import Phi2NB.Phi2HInf.Proof.Defs
-import Phi2NB.Phi2HInf.Proof.M1Regularization
-import Phi2NB.Phi2HInf.ZetaNoZeroIoo
+module
+
+public import Phi2NB.PhiR.Statement
+public import Phi2NB.HInfSupport.Paper2.Defs
+public import Phi2NB.HInfSupport.Paper2.M1.Fill.BCommon
+public import Phi2NB.HInfSupport.Paper2.M1.Skeleton
+public import Phi2NB.HInfSupport.Paper2.M2.Fill.Binf_eq_half_of_Hinf
+public import Phi2NB.HInfSupport.Statements
+public import Phi2NB.Phi2HInf.Defs
+public import Phi2NB.Phi2HInf.Fill.analyticOn_M0_strip
+public import Phi2NB.Phi2HInf.Fill.hasResidue_C
+public import Phi2NB.Phi2HInf.Fill.phi2_hinf_continuation
+public import Phi2NB.Phi2HInf.Proof.Defs
+public import Phi2NB.Phi2HInf.Proof.M1Regularization
+public import Phi2NB.Phi2HInf.ZetaNoZeroIoo
 
 /-! Extracted for v1.2 from `GoldbachBoundaries.Phi2HInf.Fill.pole_twoBsup`.
 Shared v1.1 declarations are imported; source helpers taking full `Z2` use the suffix `_fullZ2`. -/
+
+public section
 
 noncomputable section
 
@@ -106,7 +110,7 @@ theorem collision_twoBsup_iff (p : NontrivialZeros × NontrivialZeros) :
     push_cast
     ring
 
-def collisionTwoBsupEquiv :
+@[expose] def collisionTwoBsupEquiv :
     collisionIdx (2 * (Bsup : ℂ)) ≃ {ρ : NontrivialZeros // (ρ : ℂ).re = Bsup} where
   toFun p := ⟨p.1.1, ((collision_twoBsup_iff p.1).1 p.2).1⟩
   invFun ρ := ⟨(ρ.1, ⟨conj (ρ.1 : ℂ), conj_mem_nontrivialZeros ρ.1.2⟩),

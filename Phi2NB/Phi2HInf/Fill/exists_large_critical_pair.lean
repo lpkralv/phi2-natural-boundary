@@ -1,10 +1,14 @@
-import Phi2NB.PhiR.Statement
-import Phi2NB.HInfSupport.Paper2.Defs
-import Phi2NB.Phi2HInf.Fill.critical_basic
-import Phi2NB.Phi2HInf.Proof.Defs
+module
+
+public import Phi2NB.PhiR.Statement
+public import Phi2NB.HInfSupport.Paper2.Defs
+public import Phi2NB.Phi2HInf.Fill.critical_basic
+public import Phi2NB.Phi2HInf.Proof.Defs
 
 /-! Extracted for v1.2 from `GoldbachBoundaries.Phi2HInf.Fill.exists_large_critical_pair`.
 Shared v1.1 declarations are imported; source helpers taking full `Z2` use the suffix `_fullZ2`. -/
+
+public section
 
 noncomputable section
 open Complex Filter Topology Set Metric ComplexConjugate

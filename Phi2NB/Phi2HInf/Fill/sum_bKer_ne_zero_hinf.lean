@@ -1,11 +1,15 @@
-import Phi2NB.PhiR.Statement
-import Phi2NB.Phi2HInf.Defs
-import Phi2NB.Phi2HInf.Fill.bKer_cone_hinf
-import Phi2NB.Phi2HInf.Fill.norm_bKer_ratio_le
-import Phi2NB.Phi2HInf.Proof.Defs
+module
+
+public import Phi2NB.PhiR.Statement
+public import Phi2NB.Phi2HInf.Defs
+public import Phi2NB.Phi2HInf.Fill.bKer_cone_hinf
+public import Phi2NB.Phi2HInf.Fill.norm_bKer_ratio_le
+public import Phi2NB.Phi2HInf.Proof.Defs
 
 /-! Extracted for v1.2 from `GoldbachBoundaries.Phi2HInf.Fill.sum_bKer_ne_zero_hinf`.
 Shared v1.1 declarations are imported; source helpers taking full `Z2` use the suffix `_fullZ2`. -/
+
+public section
 
 noncomputable section
 

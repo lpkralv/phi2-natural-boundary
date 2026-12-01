@@ -1,4 +1,6 @@
-import Phi2NB.Phi2.Proof.M3Radial
+module
+
+public import Phi2NB.Phi2.Proof.M3Radial
 
 /-! The phase cone `bKer_cone`, by Euler's limit `Complex.GammaSeq_tendsto_Gamma`. The `n^z n!`
 factors cancel in `b_τ(u)/b_τ(u₀)` (the arguments sum to `1 + iτ` on both sides), leaving
@@ -7,6 +9,8 @@ factors cancel in `b_τ(u)/b_τ(u₀)` (the arguments sum to `1 + iτ` on both s
 (`Complex.arg_mul`), at most `τ(s₁ - s₀) ∑_j c/(c² + s₀)² ≤ 2τ(s₁ - s₀)/s₀` (telescoping), which is `≤ 1 < π/3` for
 `u₀ ≥ max 1 (64Y²)` and `u ≤ u₀ + √u₀`. The cone `‖w‖ ≤ 2 Re w` is closed, so the limit lies in it. No digamma, no
 continuous argument. -/
+
+public section
 
 noncomputable section
 

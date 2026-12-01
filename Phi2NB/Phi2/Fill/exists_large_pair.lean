@@ -1,13 +1,19 @@
-import Phi2NB.Phi2.Proof.M3Radial
-import Phi2NB.Phi2.Fill.norm_bKer
-import Phi2NB.Phi2.Fill.norm_bKer_le
-import Phi2NB.Phi2.Fill.bKer_cone
-import Phi2NB.Phi2.Fill.sum_bKer_ne_zero
-import Phi2NB.Phi2.Fill.pairAtom_eq_two_tsum
-import Phi2NB.Phi2.Fill.Aidx_bin_le
-import Phi2NB.Phi2.Fill.pairAtom_neg
-import Phi2NB.Phi2.Fill.pairAtom_ne_zero_of_large
-import Phi2NB.TBoundary
+module
+
+public import Phi2NB.Phi2.Proof.M3Radial
+public import Phi2NB.Phi2.Fill.norm_bKer
+public import Phi2NB.Phi2.Fill.norm_bKer_le
+public import Phi2NB.Phi2.Fill.bKer_cone
+public import Phi2NB.Phi2.Fill.sum_bKer_ne_zero
+public import Phi2NB.Phi2.Fill.pairAtom_eq_two_tsum
+public import Phi2NB.Phi2.Fill.Aidx_bin_le
+public import Phi2NB.Phi2.Fill.pairAtom_neg
+public import Phi2NB.Phi2.Fill.pairAtom_ne_zero_of_large
+public import Phi2NB.TBoundary
+
+/-! Existence of zero pairs with large ordinates whose sum lies in a given interval. -/
+
+public section
 
 noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics ComplexConjugate

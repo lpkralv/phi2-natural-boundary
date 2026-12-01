@@ -1,13 +1,16 @@
-import Phi2NB.PhiR.Statement
-import Phi2NB.HInfSupport.Paper2.Defs
-import Phi2NB.HInfSupport.Paper2.M1.Fill.Binf_le_Bsup_le_one
-import Phi2NB.HInfSupport.Paper2.M1.Fill.Bsup_attained
-import Phi2NB.HInfSupport.Paper2.M1.Fill.Bsup_lt_one_of_Hinf
-import Phi2NB.HInfSupport.Paper2.M1.Fill.finite_zeros_re_gt
-import Phi2NB.HInfSupport.Paper2.M1.Fill.half_le_Binf
+module
+
+public import Phi2NB.HInfSupport.Paper2.Defs
+public import Phi2NB.HInfSupport.Paper2.M1.Fill.Binf_le_Bsup_le_one
+public import Phi2NB.HInfSupport.Paper2.M1.Fill.Bsup_attained
+public import Phi2NB.HInfSupport.Paper2.M1.Fill.Bsup_lt_one_of_Hinf
+public import Phi2NB.HInfSupport.Paper2.M1.Fill.finite_zeros_re_gt
+public import Phi2NB.HInfSupport.Paper2.M1.Fill.half_le_Binf
 
 /-! Extracted for v1.2 from `GoldbachBoundaries.Paper2.M1.Skeleton`.
 Shared v1.1 declarations are imported; source helpers taking full `Z2` use the suffix `_fullZ2`. -/
+
+public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import Phi2NB.PhiR.Fill.BCommon
+module
+
+public import Phi2NB.PhiR.Fill.BCommon
 
 /-!
 # `riemannZeta_ne_zero_of_re_eq_zero` (step M5)
@@ -7,6 +9,8 @@ import Phi2NB.PhiR.Fill.BCommon
 equation `riemannZeta_one_sub` at `s = 1 - iτ`), kept there because `analyticAt_phiRRest_line` and
 `tendsto_eta_Phi2c` use it too.
 -/
+
+public section
 
 noncomputable section
 

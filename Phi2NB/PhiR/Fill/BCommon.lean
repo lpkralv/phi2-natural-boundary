@@ -1,4 +1,6 @@
-import Phi2NB.PhiR.Proof.M1Mellin
+module
+
+public import Phi2NB.PhiR.Proof.M1Mellin
 
 /-!
 # Shared helpers for the lemmas of steps M2 and M5
@@ -14,6 +16,8 @@ import Phi2NB.PhiR.Proof.M1Mellin
   This file imports `Proof/M1Mellin.lean`, not `Proof/M2Continuation.lean`, so that `M2Continuation` and `M5Radial` can
   import these lemmas without an import cycle.
 -/
+
+public section
 
 noncomputable section
 

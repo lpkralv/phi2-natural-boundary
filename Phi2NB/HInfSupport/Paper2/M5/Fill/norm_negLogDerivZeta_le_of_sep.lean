@@ -1,9 +1,13 @@
-import Phi2NB.PhiR.Statement
-import Phi2NB.HInfSupport.Paper2.Defs
-import Phi2NB.HInfSupport.Paper2.M1.Fill.sum_zetaMult_window_le
+module
+
+public import Phi2NB.PhiR.Statement
+public import Phi2NB.HInfSupport.Paper2.Defs
+public import Phi2NB.HInfSupport.Paper2.M1.Fill.sum_zetaMult_window_le
 
 /-! Extracted for v1.2 from `GoldbachBoundaries.Paper2.M5.Fill.norm_negLogDerivZeta_le_of_sep`.
 Shared v1.1 declarations are imported; source helpers taking full `Z2` use the suffix `_fullZ2`. -/
+
+public section
 
 noncomputable section
 

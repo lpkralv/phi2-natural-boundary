@@ -1,8 +1,12 @@
-import Phi2NB.PhiR.Statement
-import Phi2NB.HInfSupport.Paper2.Defs
+module
+
+public import Phi2NB.HInfSupport.Paper2.Defs
+public import Phi2NB.Density
 
 /-! Extracted for v1.2 from `GoldbachBoundaries.Paper2.M1.Fill.BCommon`.
 Shared v1.1 declarations are imported; source helpers taking full `Z2` use the suffix `_fullZ2`. -/
+
+public section
 
 noncomputable section
 
@@ -12,7 +16,7 @@ namespace GoldbachBoundaries.Paper2.M1
 
 open GoldbachBoundaries GoldbachBoundaries.Paper2
 
-def binfFam (t : ℝ) : ℝ := sSup (re '' {ρ | ρ ∈ NontrivialZeros ∧ t ≤ |ρ.im|})
+@[expose] def binfFam (t : ℝ) : ℝ := sSup (re '' {ρ | ρ ∈ NontrivialZeros ∧ t ≤ |ρ.im|})
 
 lemma Binf_eq_iInf : Binf = ⨅ t : ℝ, binfFam t := rfl
 

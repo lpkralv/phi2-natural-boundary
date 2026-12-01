@@ -1,4 +1,8 @@
+module
+
 import Phi2NB.PhiR.Statement
+
+/-! Axiom audit for the RH natural-boundary results for `Φ_r`. -/
 
 #print axioms GoldbachBoundaries.phiR_natural_boundary
 #print axioms GoldbachBoundaries.phiR_natural_boundary_classical

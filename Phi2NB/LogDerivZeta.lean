@@ -1,6 +1,8 @@
-import Phi2NB.Defs
-import Phi2NB.ResidueAPI
-import PrimeNumberTheoremAnd.RectangleArgumentPrinciple
+module
+
+public import Phi2NB.Defs
+public import Phi2NB.ResidueAPI
+public import PrimeNumberTheoremAnd.RectangleArgumentPrinciple
 
 /-!
 # The logarithmic derivative `-ζ'/ζ`
@@ -35,6 +37,8 @@ analytic, so the junk values never enter.
 * Mathlib: `analyticOn_riemannZeta`, `riemannZeta_residue_one`, `riemannZeta_eventually_ne_zero_nhds_one`,
   `riemannZeta_ne_zero_of_one_le_re`, `meromorphicOrderAt_mul`, `meromorphicOrderAt_eq_int_iff`.
 -/
+
+public section
 
 noncomputable section
 
@@ -154,7 +158,7 @@ theorem one_le_zetaMult_of_zero {ρ : ℂ} (hρ : ρ ≠ 1) (hz : riemannZeta ρ
 /-- `A(z) = -(ζ'(z)/ζ(z))`. Its values at `1` and at the zeros of `ζ` are junk (see the module
 docstring); all statements about `A` are on punctured neighbourhoods or at points of analyticity.
 -/
-def negLogDerivZeta (z : ℂ) : ℂ := -(deriv riemannZeta z / riemannZeta z)
+@[expose] def negLogDerivZeta (z : ℂ) : ℂ := -(deriv riemannZeta z / riemannZeta z)
 
 theorem negLogDerivZeta_eq : negLogDerivZeta = fun z => -logDeriv riemannZeta z := by
   funext z; simp [negLogDerivZeta, logDeriv_apply]

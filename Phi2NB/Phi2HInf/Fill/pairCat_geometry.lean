@@ -1,12 +1,18 @@
-import Phi2NB.PhiR.Statement
+module
+
+public import Phi2NB.Defs
+public import Phi2NB.Paper2.Defs
+public import Phi2NB.Paper2.M1.Fill.BCommon
 
 /-! Extracted for v1.2 from `GoldbachBoundaries.Phi2HInf.Fill.pairCat_geometry`.
 Shared v1.1 declarations are imported; source helpers taking full `Z2` use the suffix `_fullZ2`. -/
 
+public section
+
 noncomputable section
 open Complex Filter Topology Set Metric
 namespace GoldbachBoundaries.Phi2HInf
-open GoldbachBoundaries Paper2 Phi2Proof
+open GoldbachBoundaries Paper2
 
 theorem locallyFinite_pairCat (hH : Hinf) {K : Set ℂ} (hK : IsCompact K) (hKH : K ⊆ HH) :
     {p : NontrivialZeros × NontrivialZeros | (p.1 : ℂ) + p.2 ∈ K}.Finite := by

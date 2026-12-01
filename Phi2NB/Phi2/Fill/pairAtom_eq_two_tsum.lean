@@ -1,4 +1,6 @@
-import Phi2NB.Phi2.Proof.M3Radial
+module
+
+public import Phi2NB.Phi2.Proof.M3Radial
 
 /-! The atom `μ{τ}` as a sum over `A_τ`: `pairAtom_eq_two_tsum`. Under RH every zero is `1/2 + iγ`, so a pair
 `(ρ, ρ')` with `ρ + ρ' = 1 + iτ` has `γ + γ' = τ`; with `|γ|, |γ'| > H ≥ Y ≥ τ > 0` the two ordinates have opposite
@@ -6,6 +8,8 @@ signs. The map `e : A_τ ⊕ A_τ → pairIdx τ`, `inl i ↦ (i + iτ, ī)`, `i
 of the first ordinate separates `inl` from `inr`), and both images carry the term `m(i) m(i + iτ) b_τ(Im i)`
 (`zetaMult_conj`, `i + iτ = 1/2 + i(u+τ)`, `ī = 1/2 - iu`). Summability of each half comes from
 `summable_norm_pair` through the injective map into `NontrivialZeros × NontrivialZeros`. -/
+
+public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import Phi2NB.Phi2.Proof.M2Explicit
+module
+
+public import Phi2NB.Phi2.Proof.M2Explicit
 
 /-!
 # Absolute summability over pairs of zeros
@@ -6,6 +8,8 @@ import Phi2NB.Phi2.Proof.M2Explicit
 `summable_norm_pair` is used by `integral_zeroSum_sq`, `tendsto_eta_cauchyT` and `pairAtom_eq_two_tsum`, so it sits
 here, before them; `M3Radial` imports those files.
 -/
+
+public section
 
 noncomputable section
 

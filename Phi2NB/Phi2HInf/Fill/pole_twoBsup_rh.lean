@@ -1,18 +1,22 @@
-import Phi2NB.PhiR.Statement
-import Phi2NB.HInfSupport.Paper2.Defs
-import Phi2NB.HInfSupport.Paper2.Statements
-import Phi2NB.HInfSupport.Phi2.Proof.M2Explicit
-import Phi2NB.HInfSupport.Statements
-import Phi2NB.Phi2HInf.Defs
-import Phi2NB.Phi2HInf.Fill.pairCat_geometry
-import Phi2NB.Phi2HInf.Fill.pole_twoBsup
-import Phi2NB.Phi2HInf.Fill.summable_norm_zeroCoef_hinf
-import Phi2NB.Phi2HInf.Proof.Defs
-import Phi2NB.Phi2HInf.Proof.M1Regularization
-import Phi2NB.Phi2HInf.ZetaNoZeroIoo
+module
+
+public import Phi2NB.PhiR.Statement
+public import Phi2NB.HInfSupport.Paper2.Defs
+public import Phi2NB.HInfSupport.Paper2.Statements
+public import Phi2NB.HInfSupport.Phi2.Proof.M2Explicit
+public import Phi2NB.HInfSupport.Statements
+public import Phi2NB.Phi2HInf.Defs
+public import Phi2NB.Phi2HInf.Fill.pairCat_geometry
+public import Phi2NB.Phi2HInf.Fill.pole_twoBsup
+public import Phi2NB.Phi2HInf.Fill.summable_norm_zeroCoef_hinf
+public import Phi2NB.Phi2HInf.Proof.Defs
+public import Phi2NB.Phi2HInf.Proof.M1Regularization
+public import Phi2NB.Phi2HInf.ZetaNoZeroIoo
 
 /-! Extracted for v1.2 from `GoldbachBoundaries.Phi2HInf.Fill.pole_twoBsup_rh`.
 Shared v1.1 declarations are imported; source helpers taking full `Z2` use the suffix `_fullZ2`. -/
+
+public section
 
 noncomputable section
 

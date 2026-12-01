@@ -1,15 +1,19 @@
-import Phi2NB.PhiR.Statement
-import Phi2NB.HInfSupport.Paper2.Defs
-import Phi2NB.Phi2HInf.Defs
-import Phi2NB.Phi2HInf.Fill.phi2_hinf_continuation
-import Phi2NB.Phi2HInf.Fill.r_boundary
-import Phi2NB.Phi2HInf.Fill.r_cutoff
-import Phi2NB.Phi2HInf.Proof.Defs
-import Phi2NB.Phi2HInf.Proof.M5Boundary
-import Phi2NB.Phi2HInf.Proof.RDefs
+module
+
+public import Phi2NB.PhiR.Statement
+public import Phi2NB.HInfSupport.Paper2.Defs
+public import Phi2NB.Phi2HInf.Defs
+public import Phi2NB.Phi2HInf.Fill.phi2_hinf_continuation
+public import Phi2NB.Phi2HInf.Fill.r_boundary
+public import Phi2NB.Phi2HInf.Fill.r_cutoff
+public import Phi2NB.Phi2HInf.Proof.Defs
+public import Phi2NB.Phi2HInf.Proof.M5Boundary
+public import Phi2NB.Phi2HInf.Proof.RDefs
 
 /-! Extracted for v1.2 from `GoldbachBoundaries.Phi2HInf.Statements`.
 Shared v1.1 declarations are imported; source helpers taking full `Z2` use the suffix `_fullZ2`. -/
+
+public section
 
 noncomputable section
 

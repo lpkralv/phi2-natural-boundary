@@ -1,6 +1,10 @@
-import Phi2NB.Phi2.Fill.ACommon
+module
+
+public import Phi2NB.Phi2.Fill.ACommon
 
 /-! Mellin inversion for `FL`; the proof is `FillA.FL_eq_verticalIntegral'_aux` in `Phi2/Fill/ACommon.lean`. -/
+
+public section
 
 noncomputable section
 

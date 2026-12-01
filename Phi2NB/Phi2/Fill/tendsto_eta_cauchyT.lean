@@ -1,4 +1,10 @@
-import Phi2NB.Phi2.Proof.M3Base
+module
+
+public import Phi2NB.Phi2.Proof.M3Base
+
+/-! Radial limits at the boundary for the Cauchy transform. -/
+
+public section
 
 noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics

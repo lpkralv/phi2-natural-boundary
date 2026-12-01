@@ -1,23 +1,25 @@
-import Phi2NB.Paper2.Defs
-import Phi2NB.Defs
-import Phi2NB.ZetaRealNonvanishing
-import Phi2NB.SigmaFinite
-import Phi2NB.SigmaMeromorphic
-import Phi2NB.TIdentity.Assembly
-import Phi2NB.Density
-import Phi2NB.TBoundary
-import Mathlib.MeasureTheory.Group.Prod
-import Phi2NB.TIdentity.Basic
-import Mathlib.NumberTheory.LSeries.ZetaZeros
-import Mathlib.Analysis.Complex.Convex
-import Mathlib.Topology.Algebra.Module.Cardinality
-import Phi2NB.Paper2.M1.Fill.BCommon
+module
+
+public import Phi2NB.Paper2.Defs
+public import Phi2NB.Defs
+public import Phi2NB.ZetaRealNonvanishing
+public import Phi2NB.SigmaFinite
+public import Phi2NB.TIdentity.Assembly
+public import Phi2NB.Density
+public import Phi2NB.TBoundary
+public import Mathlib.MeasureTheory.Group.Prod
+public import Mathlib.NumberTheory.LSeries.ZetaZeros
+public import Mathlib.Analysis.Complex.Convex
+public import Mathlib.Topology.Algebra.Module.Cardinality
+public import Phi2NB.Paper2.M1.Fill.BCommon
 
 /-! The zeros in a unit window, counted with multiplicity: `sum_zetaMult_window_le`.
 
 Positive ordinates: a unit window `[u - 1, u + 1]` (`u ≥ 2`) is covered by three windows `(v, v + 1]` with `v ≥ 0`,
 each of weight `N(v + 1) - N(v) ≤ C₁ log(v + 3)` (RiemannVonMangoldt); windows with `u < 2` lie in `|γ| ≤ 3`. Negative ordinates
 are reflected by conjugation, which keeps the multiplicity (ZeroSymmetry). -/
+
+public section
 
 noncomputable section
 
@@ -28,7 +30,7 @@ namespace GoldbachBoundaries.Paper2.M1
 open GoldbachBoundaries GoldbachBoundaries.Paper2
 
 /-- The weighted count `∑ᶠ_{ρ ∈ s} m(ρ)`. -/
-def wsumB (s : Set ℂ) : ℝ := ∑ᶠ ρ ∈ s, (zetaMult ρ : ℝ)
+@[expose] def wsumB (s : Set ℂ) : ℝ := ∑ᶠ ρ ∈ s, (zetaMult ρ : ℝ)
 
 lemma wsumB_nonneg (s : Set ℂ) : 0 ≤ wsumB s :=
   finsum_nonneg fun _ => finsum_nonneg fun _ => Nat.cast_nonneg _

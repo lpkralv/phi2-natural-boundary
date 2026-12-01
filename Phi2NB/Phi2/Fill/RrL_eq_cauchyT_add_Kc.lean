@@ -1,6 +1,12 @@
-import Phi2NB.Phi2.Proof.M3Base
-import Phi2NB.Phi2.Fill.CCommon
-import Phi2NB.Phi2.Fill.integral_zeroSum_sq
+module
+
+public import Phi2NB.Phi2.Proof.M3Base
+public import Phi2NB.Phi2.Fill.CCommon
+public import Phi2NB.Phi2.Fill.integral_zeroSum_sq
+
+/-! Decomposition of the Mellin remainder into the Cauchy transform and `Kc`. -/
+
+public section
 
 noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics

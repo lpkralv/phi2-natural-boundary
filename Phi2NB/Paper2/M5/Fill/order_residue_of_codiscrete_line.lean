@@ -1,33 +1,31 @@
-import Phi2NB.Paper2.Defs
-import Phi2NB.Defs
-import Phi2NB.ZetaRealNonvanishing
-import Phi2NB.SigmaFinite
-import Phi2NB.SigmaMeromorphic
-import Phi2NB.TIdentity.Assembly
-import Phi2NB.Density
-import Phi2NB.TBoundary
-import Mathlib.MeasureTheory.Group.Prod
-import Phi2NB.TIdentity.Basic
-import Mathlib.NumberTheory.LSeries.ZetaZeros
-import Mathlib.Analysis.Complex.Convex
-import Mathlib.Topology.Algebra.Module.Cardinality
-import Phi2NB.Paper2.M1.Fill.BCommon
-import Phi2NB.TIdentity.G8d_ContourShift
-import Phi2NB.Paper2.M1.Fill.sum_zetaMult_window_le
-import Phi2NB.Paper2.M1.Fill.verticalIntegral'_eq_add_sum_of_simplePoles
-import Phi2NB.Paper2.M2.Fill.ncard_zeros_im_Icc_le
-import Phi2NB.Paper2.M2.Fill.zetaMult_le_log
-import Phi2NB.Paper2.M2.Fill.ACommon
-import PrimeNumberTheoremAnd.Consequences
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Function.JacobianOneDim
-import Phi2NB.Paper2.M4b.Fill.BCommon
-import Phi2NB.Paper2.M4b.Fill.isBigO_mul_sub_residue
+module
+
+public import Phi2NB.Paper2.Defs
+public import Phi2NB.Defs
+public import Phi2NB.ZetaRealNonvanishing
+public import Phi2NB.SigmaFinite
+public import Phi2NB.TIdentity.Assembly
+public import Phi2NB.Density
+public import Phi2NB.TBoundary
+public import Mathlib.MeasureTheory.Group.Prod
+public import Mathlib.NumberTheory.LSeries.ZetaZeros
+public import Mathlib.Analysis.Complex.Convex
+public import Mathlib.Topology.Algebra.Module.Cardinality
+public import Phi2NB.Paper2.M1.Fill.BCommon
+public import Phi2NB.TIdentity.G8d_ContourShift
+public import Phi2NB.Paper2.M1.Fill.sum_zetaMult_window_le
+public import Phi2NB.Paper2.M2.Fill.zetaMult_le_log
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.JacobianOneDim
+public import Phi2NB.Paper2.M4b.Fill.BCommon
+public import Phi2NB.Paper2.M4b.Fill.isBigO_mul_sub_residue
 
 /-! A simple pole on the line `σ = 1` from a radial limit. Let `F` be holomorphic on `ℍ`, `Re s₀ = 1`, and let `f`
 be meromorphic on a disc `B(s₀, r)` and equal to `F` off a discrete subset of `B(s₀, r) ∩ ℍ`. If
 `η F(s₀ + η) → c ≠ 0` as `η ↓ 0`, then `f` has a simple pole at `s₀` with residue `c`. The order is read off along
 the horizontal ray from `s₀` into `ℍ`, on which `f = F` near `s₀`. -/
+
+public section
 noncomputable section
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 namespace GoldbachBoundaries.Paper2.M5

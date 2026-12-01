@@ -1,11 +1,13 @@
-import Phi2NB.Phi2.Proof.Defs
-import Phi2NB.TIdentity.Assembly
-import Phi2NB.Phi2.Fill.ACommon
-import Phi2NB.Phi2.Fill.differentiable_e1L_E2L
-import Phi2NB.Phi2.Fill.FL_eq_verticalIntegral'
-import Phi2NB.Phi2.Fill.verticalIntegral'_kernelL_shift
-import Phi2NB.Phi2.Fill.norm_hL_le
-import Phi2NB.Phi2.Fill.phi2_identity
+module
+
+public import Phi2NB.Phi2.Proof.Defs
+public import Phi2NB.TIdentity.Assembly
+public import Phi2NB.Phi2.Fill.ACommon
+public import Phi2NB.Phi2.Fill.differentiable_e1L_E2L
+public import Phi2NB.Phi2.Fill.FL_eq_verticalIntegral'
+public import Phi2NB.Phi2.Fill.verticalIntegral'_kernelL_shift
+public import Phi2NB.Phi2.Fill.norm_hL_le
+public import Phi2NB.Phi2.Fill.phi2_identity
 
 /-!
 # The continuation of `Φ₂` to `ℍ`
@@ -20,6 +22,8 @@ With `F = FL`, `h = hL = F - 1/t`: the Mellin transforms give `Γ(z)ψ(z) = 1/(z
 (shift of the inverse Mellin line to `Re w = b`, using the bound `TIdentity.norm_negLogDerivZeta_le_log` for `ψ`),
 which makes `R` holomorphic on `σ > 2b`.
 -/
+
+public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import Phi2NB.PhiR.Fill.BCommon
-import Phi2NB.Phi2.Proof.M3Radial
+module
+
+public import Phi2NB.PhiR.Fill.BCommon
+public import Phi2NB.Phi2.Proof.M3Radial
 
 /-!
 # `tendsto_eta_Phi2c` (step M5)
@@ -8,6 +10,8 @@ import Phi2NB.Phi2.Proof.M3Radial
 `phi2Main(s) = 2ψ(s-1)/(s-1) - 1/(Γ(s)(s-2))` is analytic at `1 + iτ`: `ψ` is analytic at `iτ` (`iτ ≠ 1`,
 `ζ(iτ) ≠ 0` by `fillB_zeta_ne_zero_imI`), `iτ ≠ 0`, `1 + iτ ≠ 2`, `1/Γ` entire. So `η phi2Main(1 + iτ + η) → 0`.
 -/
+
+public section
 
 noncomputable section
 

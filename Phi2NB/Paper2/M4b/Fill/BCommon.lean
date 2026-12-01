@@ -1,26 +1,22 @@
-import Phi2NB.Paper2.Defs
-import Phi2NB.Defs
-import Phi2NB.ZetaRealNonvanishing
-import Phi2NB.SigmaFinite
-import Phi2NB.SigmaMeromorphic
-import Phi2NB.TIdentity.Assembly
-import Phi2NB.Density
-import Phi2NB.TBoundary
-import Mathlib.MeasureTheory.Group.Prod
-import Phi2NB.TIdentity.Basic
-import Mathlib.NumberTheory.LSeries.ZetaZeros
-import Mathlib.Analysis.Complex.Convex
-import Mathlib.Topology.Algebra.Module.Cardinality
-import Phi2NB.Paper2.M1.Fill.BCommon
-import Phi2NB.TIdentity.G8d_ContourShift
-import Phi2NB.Paper2.M1.Fill.sum_zetaMult_window_le
-import Phi2NB.Paper2.M1.Fill.verticalIntegral'_eq_add_sum_of_simplePoles
-import Phi2NB.Paper2.M2.Fill.ncard_zeros_im_Icc_le
-import Phi2NB.Paper2.M2.Fill.zetaMult_le_log
-import Phi2NB.Paper2.M2.Fill.ACommon
-import PrimeNumberTheoremAnd.Consequences
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Function.JacobianOneDim
+module
+
+public import Phi2NB.Paper2.Defs
+public import Phi2NB.Defs
+public import Phi2NB.ZetaRealNonvanishing
+public import Phi2NB.SigmaFinite
+public import Phi2NB.TIdentity.Assembly
+public import Phi2NB.Density
+public import Phi2NB.TBoundary
+public import Mathlib.MeasureTheory.Group.Prod
+public import Mathlib.NumberTheory.LSeries.ZetaZeros
+public import Mathlib.Analysis.Complex.Convex
+public import Mathlib.Topology.Algebra.Module.Cardinality
+public import Phi2NB.Paper2.M1.Fill.BCommon
+public import Phi2NB.TIdentity.G8d_ContourShift
+public import Phi2NB.Paper2.M1.Fill.sum_zetaMult_window_le
+public import Phi2NB.Paper2.M2.Fill.zetaMult_le_log
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.JacobianOneDim
 
 /-!
 # Simple poles: the numerator of a function with a residue
@@ -29,6 +25,8 @@ import Mathlib.MeasureTheory.Function.JacobianOneDim
   with a function `H` differentiable at `p` with `H p = R`.
 * `isBigO_mul_sub_of_numerator`: then `g f - g(p) H(p)/(z - p)` is bounded near `p` (it is the slope of `g H`).
 -/
+
+public section
 
 noncomputable section
 

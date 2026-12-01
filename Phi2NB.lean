@@ -1,7 +1,9 @@
-import Phi2NB.PhiR.Statement
-import Phi2NB.Phi2HInf.PremiseCorrespondence
-import Phi2NB.Phi2HInf.Classical
-import Phi2NB.Phi2HInf.PoleTwoBsup
+module
+
+public import Phi2NB.PhiR.Statement
+public import Phi2NB.Phi2HInf.PremiseCorrespondence
+public import Phi2NB.Phi2HInf.Classical
+public import Phi2NB.Phi2HInf.PoleTwoBsup
 
 /-!
 # Phi2NB v1.2: natural boundaries under H∞, with the RH results retained

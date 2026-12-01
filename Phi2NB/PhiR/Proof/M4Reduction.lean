@@ -1,7 +1,9 @@
-import Phi2NB.PhiR.Proof.M2Continuation
-import Phi2NB.PhiR.Fill.PhiR_eq_explicit
-import Phi2NB.PhiR.Fill.exists_RR
-import Phi2NB.PhiR.Fill.RR_bounded_halfStrip
+module
+
+public import Phi2NB.PhiR.Proof.M2Continuation
+public import Phi2NB.PhiR.Fill.PhiR_eq_explicit
+public import Phi2NB.PhiR.Fill.exists_RR
+public import Phi2NB.PhiR.Fill.RR_bounded_halfStrip
 
 /-!
 # Step M4: the reduction identity (Proposition 7.2, identity (22)) in its classical form
@@ -15,6 +17,8 @@ for `r ≥ 2` and `σ > r` (no RH),
 
 Lemmas proved in `Fill/`: `PhiR_eq_explicit`, `exists_RR`, `RR_bounded_halfStrip`. Proved in this file: `Gamma_sub_mul_polyP`.
 -/
+
+public section
 
 noncomputable section
 

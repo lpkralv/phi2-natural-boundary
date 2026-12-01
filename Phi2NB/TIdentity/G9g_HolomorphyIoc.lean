@@ -1,11 +1,15 @@
-import Phi2NB.TIdentity.Basic
-import Mathlib.Analysis.MellinTransform
+module
+
+public import Mathlib.Analysis.MellinTransform
+public import Phi2NB.Defs
 
 /-!
 # Holomorphy of a Mellin integral over `(0, 1]`
 
 Via `mellin_differentiableAt_of_isBigO_rpow` applied to the indicator of `(0, 1]`.
 -/
+
+public section
 
 noncomputable section
 

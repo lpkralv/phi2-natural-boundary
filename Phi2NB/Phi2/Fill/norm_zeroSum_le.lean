@@ -1,4 +1,10 @@
-import Phi2NB.Phi2.Proof.M3Base
+module
+
+public import Phi2NB.Phi2.Proof.M3Base
+
+/-! Absolute convergence and a norm bound for the zero sum. -/
+
+public section
 
 noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics

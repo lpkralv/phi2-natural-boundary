@@ -1,9 +1,13 @@
-import Phi2NB.Phi2.Fill.BCommon
+module
+
+public import Phi2NB.Phi2.Fill.BCommon
 
 /-! The remainder on `Re w = 2/5`: `norm_verticalIntegral'_kernelL_two_fifths_le`. On the line, `|t^{-w}| = t^{-2/5}`, so
 `|(2πi)⁻¹ ∫ kernelL t| ≤ (2π)⁻¹ t^{-2/5} ∫ |Γψ(2/5 + iy)| dy`. The inequality `‖∫ f‖ ≤ ∫ ‖f‖` and
 `∫ c f = c ∫ f` hold with no integrability hypothesis, so the constant `(2π)⁻¹ ∫ |Γψ|` works whatever its value
 (it is finite and genuine under RH, (RiemannVonMangoldt), (LogDerivZetaLocal): `fillB_integrable_kernelL_line`). -/
+
+public section
 
 noncomputable section
 

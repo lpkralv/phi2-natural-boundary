@@ -1,5 +1,11 @@
-import Phi2NB.PhiR.Proof.Defs
-import Phi2NB.Phi2.Fill.ACommon
+module
+
+public import Phi2NB.PhiR.Proof.Defs
+public import Phi2NB.Phi2.Fill.ACommon
+
+/-! The Mellin transform of powers of `FL` and absolute convergence of the `r`-fold series. -/
+
+public section
 
 set_option maxHeartbeats 800000
 

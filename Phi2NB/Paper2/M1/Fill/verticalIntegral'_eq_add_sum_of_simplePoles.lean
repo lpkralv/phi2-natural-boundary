@@ -1,16 +1,18 @@
-import Phi2NB.Paper2.Defs
-import Phi2NB.Defs
-import Phi2NB.ZetaRealNonvanishing
-import Phi2NB.SigmaFinite
-import Phi2NB.SigmaMeromorphic
-import Phi2NB.TIdentity.Assembly
-import Phi2NB.Density
-import Phi2NB.TBoundary
-import Mathlib.MeasureTheory.Group.Prod
-import Phi2NB.TIdentity.Basic
-import Mathlib.NumberTheory.LSeries.ZetaZeros
-import Mathlib.Analysis.Complex.Convex
-import Mathlib.Topology.Algebra.Module.Cardinality
+module
+
+public import Phi2NB.Paper2.Defs
+public import Phi2NB.Defs
+public import Phi2NB.ZetaRealNonvanishing
+public import Phi2NB.SigmaFinite
+public import Phi2NB.SigmaMeromorphic
+public import Phi2NB.TIdentity.Assembly
+public import Phi2NB.Density
+public import Phi2NB.TBoundary
+public import Mathlib.MeasureTheory.Group.Prod
+public import Phi2NB.TIdentity.Basic
+public import Mathlib.NumberTheory.LSeries.ZetaZeros
+public import Mathlib.Analysis.Complex.Convex
+public import Mathlib.Topology.Algebra.Module.Cardinality
 
 /-!
 # Rectangle integrals of finite sums
@@ -18,6 +20,8 @@ import Mathlib.Topology.Algebra.Module.Cardinality
 The rectangle integral is additive over a finite sum of functions that are continuous on the border of the
 rectangle.
 -/
+
+public section
 
 noncomputable section
 

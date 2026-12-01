@@ -1,30 +1,32 @@
-import Phi2NB.Paper2.Defs
-import Phi2NB.Defs
-import Phi2NB.ZetaRealNonvanishing
-import Phi2NB.SigmaFinite
-import Phi2NB.SigmaMeromorphic
-import Phi2NB.TIdentity.Assembly
-import Phi2NB.Density
-import Phi2NB.TBoundary
-import Mathlib.MeasureTheory.Group.Prod
-import Phi2NB.TIdentity.Basic
-import Mathlib.NumberTheory.LSeries.ZetaZeros
-import Mathlib.Analysis.Complex.Convex
-import Mathlib.Topology.Algebra.Module.Cardinality
-import Phi2NB.Paper2.M1.Fill.BCommon
-import Phi2NB.TIdentity.G8d_ContourShift
-import Phi2NB.Paper2.M1.Fill.sum_zetaMult_window_le
-import Phi2NB.Paper2.M1.Fill.verticalIntegral'_eq_add_sum_of_simplePoles
-import Phi2NB.Paper2.M2.Fill.ncard_zeros_im_Icc_le
-import Phi2NB.Paper2.M2.Fill.zetaMult_le_log
-import Phi2NB.Paper2.M2.Fill.ACommon
-import PrimeNumberTheoremAnd.Consequences
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Function.JacobianOneDim
-import Phi2NB.Paper2.M4b.Fill.BCommon
-import Phi2NB.Paper2.M4b.Fill.isBigO_mul_sub_residue
-import Phi2NB.Paper2.M5.Fill.order_residue_of_codiscrete_line
-import Phi2NB.Paper2.M5.Fill.norm_negLogDerivZeta_le_of_sep
+module
+
+public import Phi2NB.Paper2.Defs
+public import Phi2NB.Defs
+public import Phi2NB.ZetaRealNonvanishing
+public import Phi2NB.SigmaFinite
+public import Phi2NB.SigmaMeromorphic
+public import Phi2NB.TIdentity.Assembly
+public import Phi2NB.Density
+public import Phi2NB.TBoundary
+public import Mathlib.MeasureTheory.Group.Prod
+public import Phi2NB.TIdentity.Basic
+public import Mathlib.NumberTheory.LSeries.ZetaZeros
+public import Mathlib.Analysis.Complex.Convex
+public import Mathlib.Topology.Algebra.Module.Cardinality
+public import Phi2NB.Paper2.M1.Fill.BCommon
+public import Phi2NB.TIdentity.G8d_ContourShift
+public import Phi2NB.Paper2.M1.Fill.sum_zetaMult_window_le
+public import Phi2NB.Paper2.M1.Fill.verticalIntegral'_eq_add_sum_of_simplePoles
+public import Phi2NB.Paper2.M2.Fill.ncard_zeros_im_Icc_le
+public import Phi2NB.Paper2.M2.Fill.zetaMult_le_log
+public import Phi2NB.Paper2.M2.Fill.ACommon
+public import PrimeNumberTheoremAnd.Consequences
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.JacobianOneDim
+public import Phi2NB.Paper2.M4b.Fill.BCommon
+public import Phi2NB.Paper2.M4b.Fill.isBigO_mul_sub_residue
+public import Phi2NB.Paper2.M5.Fill.order_residue_of_codiscrete_line
+public import Phi2NB.Paper2.M5.Fill.norm_negLogDerivZeta_le_of_sep
 
 /-!
 # Two small bounds
@@ -32,6 +34,8 @@ import Phi2NB.Paper2.M5.Fill.norm_negLogDerivZeta_le_of_sep
 `1 ≤ log(a + 3)` for `a ≥ 0`, and the bound `norm_negLogDerivZeta_le_of_sep` for `-ζ'/ζ` near a window of zeros,
 with its constant taken non-negative.
 -/
+
+public section
 
 noncomputable section
 

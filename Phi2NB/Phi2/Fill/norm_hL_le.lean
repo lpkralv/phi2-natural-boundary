@@ -1,6 +1,10 @@
-import Phi2NB.Phi2.Fill.ACommon
+module
+
+public import Phi2NB.Phi2.Fill.ACommon
 
 /-! `hL(t) = O(t^{-b})` under RH; the proofs are `FillA.continuousOn_hL'` and `FillA.norm_hL_le'` in `Phi2/Fill/ACommon.lean`. -/
+
+public section
 
 noncomputable section
 

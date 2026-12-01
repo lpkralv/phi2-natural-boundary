@@ -1,6 +1,8 @@
-import Phi2NB.Phi2.Fill.summable_norm_zeroCoef
-import Phi2NB.Phi2.Fill.negLogDerivZeta_good_height
-import Phi2NB.Phi2.Fill.rect_kernelL
+module
+
+public import Phi2NB.Phi2.Fill.summable_norm_zeroCoef
+public import Phi2NB.Phi2.Fill.negLogDerivZeta_good_height
+public import Phi2NB.Phi2.Fill.rect_kernelL
 
 /-!
 # The shift across the zeros: `verticalIntegral'_kernelL_zero_shift`
@@ -18,6 +20,8 @@ Fix `ε > 0`.
 
 So `‖(2πi)⁻¹∫_{(3/4)} - (2πi)⁻¹∫_{(2/5)} + zeroSum t‖ < 2ε` for every `ε`.
 -/
+
+public section
 
 noncomputable section
 

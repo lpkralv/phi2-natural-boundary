@@ -1,4 +1,6 @@
-import Phi2NB.PhiR.Proof.M1Mellin
+module
+
+public import Phi2NB.PhiR.Proof.M1Mellin
 
 /-! `exists_RR` (step M4). The remainder `RRraw r` has a holomorphic version on `σ > r - 3/2` (RH).
 
@@ -6,6 +8,8 @@ Explicit version: with `Z = dslope g 1`, `g = update ((w - 1) ζ(w)) 1 1` (entir
 is entire), and `dslope (1/Γ) r` (entire),
 `R(s) = K_r(s)/Γ(s) + A_r (dslope (1/Γ) r s - Z(s - r + 1)/(r-1)!)`,
 which equals `RRraw r s` for `s ≠ r` because `1/Γ(r) = 1/(r-1)!`. -/
+
+public section
 
 noncomputable section
 

@@ -1,8 +1,10 @@
-import Phi2NB.Defs
-import Phi2NB.Series
-import Phi2NB.LogDerivZeta
-import Phi2NB.ResidueAPI
-import Phi2NB.ZetaRealNonvanishing
+module
+
+public import Phi2NB.Defs
+public import Phi2NB.Series
+public import Phi2NB.LogDerivZeta
+public import Phi2NB.ResidueAPI
+public import Phi2NB.ZetaRealNonvanishing
 
 /-!
 # Two facts about `-ζ'/ζ`
@@ -12,6 +14,8 @@ import Phi2NB.ZetaRealNonvanishing
   `C = ∑_m Λ(m) m^{-2}`, `|A(w)| ≤ C · 4 · 2^{-Re w}` for `Re w ≥ 2`, by comparing the von Mangoldt L-series termwise
   (`m^{-x} ≤ m^{-2} · 4 · 2^{-x}` for `m, x ≥ 2`).
 -/
+
+public section
 
 noncomputable section
 
@@ -38,7 +42,7 @@ theorem sigmaMero_re_eq_half (hRH : RiemannHypothesis) {s : ℂ} (hz : riemannZe
 /-! ## A bound for `A = -ζ'/ζ` on `Re w ≥ 2` -/
 
 /-- `C = ∑_m Λ(m) m^{-2}`. -/
-def vmConst : ℝ := ∑' m : ℕ, Λ m * (m : ℝ) ^ (-(2 : ℝ))
+@[expose] def vmConst : ℝ := ∑' m : ℕ, Λ m * (m : ℝ) ^ (-(2 : ℝ))
 
 lemma vmConst_nonneg : 0 ≤ vmConst :=
   tsum_nonneg fun _ => mul_nonneg vonMangoldt_nonneg (by positivity)

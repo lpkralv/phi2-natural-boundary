@@ -1,10 +1,12 @@
-import Phi2NB.PhiR.Proof.Defs
-import Phi2NB.Phi2.Proof.M1Continuation
-import Phi2NB.PhiR.Fill.mellin_FL_pow
-import Phi2NB.PhiR.Fill.QR_eq_sum
-import Phi2NB.PhiR.Fill.norm_QR_le
-import Phi2NB.PhiR.Fill.differentiable_ER
-import Phi2NB.PhiR.Fill.Gamma_mul_PhiR_split
+module
+
+public import Phi2NB.PhiR.Proof.Defs
+public import Phi2NB.Phi2.Proof.M1Continuation
+public import Phi2NB.PhiR.Fill.mellin_FL_pow
+public import Phi2NB.PhiR.Fill.QR_eq_sum
+public import Phi2NB.PhiR.Fill.norm_QR_le
+public import Phi2NB.PhiR.Fill.differentiable_ER
+public import Phi2NB.PhiR.Fill.Gamma_mul_PhiR_split
 
 /-!
 # Step M1: the Mellin identity for `Φ_r` (identity (21) of the paper, with the expansion (23))
@@ -19,6 +21,8 @@ RH enters only through `norm_QR_le` (via `norm_hL_le`). Lemmas proved in `Fill/`
 `differentiable_ER`, `Gamma_mul_PhiR_split`. Proved in this file: `differentiableOn_JR`, `differentiableOn_KR`,
 `PhiR_eq_PhiRc`.
 -/
+
+public section
 
 noncomputable section
 

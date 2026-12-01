@@ -1,6 +1,10 @@
-import Phi2NB.PhiR.Proof.M1Mellin
+module
+
+public import Phi2NB.PhiR.Proof.M1Mellin
 
 /-! `PhiR_eq_explicit` (step M4). Identity (22) on `σ > r`, from `Gamma_mul_PhiR_split` divided by `Γ(s)`. -/
+
+public section
 
 noncomputable section
 

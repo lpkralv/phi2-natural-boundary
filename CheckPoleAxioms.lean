@@ -1,4 +1,8 @@
+module
+
 import Phi2NB
+
+/-! Axiom audit for the real pole at `2B` and the RH criterion. -/
 
 #print axioms GoldbachBoundaries.Phi2HInf.zetaNoZeroIoo
 #print axioms GoldbachBoundaries.Phi2HInf.analyticAt_M0_of_not_mem_phi2Poles

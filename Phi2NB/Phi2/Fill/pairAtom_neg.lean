@@ -1,8 +1,12 @@
-import Phi2NB.Phi2.Proof.M3Radial
+module
+
+public import Phi2NB.Phi2.Proof.M3Radial
 
 /-! Conjugation of the atom: `pairAtom_neg`. Conjugation `(ρ, ρ') ↦ (ρ̄, ρ̄')` is a bijection
 `pairIdx τ ≃ pairIdx (-τ)` (`conj (1 + iτ) = 1 - iτ`), and `zeroCoef ρ̄ = conj (zeroCoef ρ)` at a zero
 (`zetaMult_conj`, `Complex.Gamma_conj`). Then `Equiv.tsum_eq` and `Complex.conj_tsum`. -/
+
+public section
 
 noncomputable section
 

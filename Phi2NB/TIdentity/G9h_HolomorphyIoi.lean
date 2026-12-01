@@ -1,11 +1,15 @@
-import Phi2NB.TIdentity.Basic
-import Mathlib.Analysis.MellinTransform
+module
+
+public import Mathlib
+public import Mathlib.Analysis.MellinTransform
 
 /-!
 # A Mellin integral over `(1, ∞)` of an exponentially decaying function is entire
 
 Via `mellin_differentiableAt_of_isBigO_rpow` applied to the indicator of `(1, ∞)`.
 -/
+
+public section
 
 noncomputable section
 

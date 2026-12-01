@@ -1,6 +1,10 @@
-import Phi2NB.Phi2.Fill.ACommon
+module
+
+public import Phi2NB.Phi2.Fill.ACommon
 
 /-! The first contour shift; the proof is `FillA.verticalIntegral'_kernelL_shift'` in `Phi2/Fill/ACommon.lean`. -/
+
+public section
 
 noncomputable section
 

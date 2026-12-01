@@ -1,10 +1,12 @@
-import Phi2NB.Defs
-import Phi2NB.ResidueAPI
-import Phi2NB.LogDerivZeta
-import Phi2NB.SigmaMeromorphic
-import Phi2NB.SigmaFinite
-import PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.IntegralBounds
-import PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.GammaStirlingAux
+module
+
+public import Phi2NB.Defs
+public import Phi2NB.ResidueAPI
+public import Phi2NB.LogDerivZeta
+public import Phi2NB.SigmaMeromorphic
+public import Phi2NB.SigmaFinite
+public import PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.IntegralBounds
+public import PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.GammaStirlingAux
 
 /-!
 # Tools for the Mellin argument
@@ -18,6 +20,8 @@ import PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.GammaStirli
 Bochner integrals are `0` when the integrand is not integrable; each lemma that evaluates one does so only where the
 integrand is integrable (and its proof shows it).
 -/
+
+public section
 
 noncomputable section
 

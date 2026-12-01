@@ -1,14 +1,16 @@
-import Phi2NB.Phi2.Proof.M1Continuation
-import Phi2NB.Paper2.M5.Fill.noMeromorphicExtensionAt_of_line_blowup
-import Phi2NB.Paper2.M5.Fill.exists_ordinate_in_interval
-import Phi2NB.Density
-import Phi2NB.Phi2.Fill.zetaMult_conj
-import Phi2NB.Phi2.Fill.summable_norm_zeroCoef
-import Phi2NB.Phi2.Fill.BCommon
-import Phi2NB.Phi2.Fill.negLogDerivZeta_good_height
-import Phi2NB.Phi2.Fill.rect_kernelL
-import Phi2NB.Phi2.Fill.verticalIntegral'_kernelL_zero_shift
-import Phi2NB.Phi2.Fill.norm_verticalIntegral'_kernelL_two_fifths_le
+module
+
+public import Phi2NB.Phi2.Proof.M1Continuation
+public import Phi2NB.Paper2.M5.Fill.noMeromorphicExtensionAt_of_line_blowup
+public import Phi2NB.Paper2.M5.Fill.exists_ordinate_in_interval
+public import Phi2NB.Density
+public import Phi2NB.Phi2.Fill.zetaMult_conj
+public import Phi2NB.Phi2.Fill.summable_norm_zeroCoef
+public import Phi2NB.Phi2.Fill.BCommon
+public import Phi2NB.Phi2.Fill.negLogDerivZeta_good_height
+public import Phi2NB.Phi2.Fill.rect_kernelL
+public import Phi2NB.Phi2.Fill.verticalIntegral'_kernelL_zero_shift
+public import Phi2NB.Phi2.Fill.norm_verticalIntegral'_kernelL_two_fifths_le
 
 /-!
 # The explicit formula for `FL` near `0`
@@ -23,6 +25,8 @@ is all the radial limit needs. Stopping there avoids `ψ` on `Re w ≤ 1/3`, the
 
 (ZeroSymmetry) is not a premise: under RH it is proved (`zeroSymmetry_of_RH`, from `zetaMult_conj`).
 -/
+
+public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import Phi2NB.Paper2.M4b.Fill.BCommon
+module
+
+public import Phi2NB.Paper2.M4b.Fill.BCommon
 
 /-!
 # The principal part of `g·f` at a simple pole of `f`
@@ -8,6 +10,8 @@ import Phi2NB.Paper2.M4b.Fill.BCommon
 `⊤`); then `g f - g(p) R/(z - p)` is the slope of `g H` at `p`, which converges, hence is bounded
 (`isBigO_mul_sub_of_numerator`).
 -/
+
+public section
 
 noncomputable section
 

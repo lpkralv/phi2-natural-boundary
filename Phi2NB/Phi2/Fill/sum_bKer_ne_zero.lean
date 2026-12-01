@@ -1,12 +1,16 @@
-import Phi2NB.Phi2.Fill.DCommon
-import Phi2NB.Phi2.Fill.bKer_cone
-import Phi2NB.Phi2.Fill.norm_bKer_le
+module
+
+public import Phi2NB.Phi2.Fill.DCommon
+public import Phi2NB.Phi2.Fill.bKer_cone
+public import Phi2NB.Phi2.Fill.norm_bKer_le
 
 /-! The non-cancellation lemma without zeros: `sum_bKer_ne_zero`. Divide by `b_τ(u₀)`. In the window `u_i ≤ u₀ + √u₀` every
 term has real part `≥ 0` (`bKer_cone`) and the `i₀` term is `q_{i₀} ≥ 1`. Outside, `|b_τ(u_i)/b_τ(u₀)| ≤ 2e^{-π(u_i - u₀)}`
 (`norm_bKer_le`), and with `log²x ≤ 4x` the unit fibre at `u₀ + n` (which meets the tail only when `u₀ < (n+1)²`)
 contributes at most `16 K (n+2)² e^{-πn}`; the tail of this convergent series past `N` is `≤ 1/2` once `u₀ ≥ (N+1)²`.
 So the real part of the normalised sum is `≥ 1/2`. -/
+
+public section
 
 noncomputable section
 

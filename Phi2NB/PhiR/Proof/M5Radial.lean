@@ -1,7 +1,9 @@
-import Phi2NB.PhiR.Proof.M3Boundary
-import Phi2NB.PhiR.Fill.riemannZeta_ne_zero_of_re_eq_zero
-import Phi2NB.PhiR.Fill.tendsto_eta_Phi2c
-import Phi2NB.PhiR.Fill.analyticAt_phiRRest_line
+module
+
+public import Phi2NB.PhiR.Proof.M3Boundary
+public import Phi2NB.PhiR.Fill.riemannZeta_ne_zero_of_re_eq_zero
+public import Phi2NB.PhiR.Fill.tendsto_eta_Phi2c
+public import Phi2NB.PhiR.Fill.analyticAt_phiRRest_line
 
 /-!
 # Step M5: the radial limit (Theorem 7.1(iii))
@@ -14,6 +16,8 @@ For `τ ≠ 0`, `η Φ_r(r - 1 + iτ + η) → C(r,2) μ{τ}/Γ(r - 1 + iτ)` as
 Lemmas proved in `Fill/`: `riemannZeta_ne_zero_of_re_eq_zero`, `tendsto_eta_Phi2c`, `analyticAt_phiRRest_line`.
 Proved in this file: `tendsto_eta_PhiRc`.
 -/
+
+public section
 
 noncomputable section
 

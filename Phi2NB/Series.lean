@@ -1,10 +1,14 @@
-import Phi2NB.Defs
+module
+
+public import Phi2NB.Defs
 
 /-!
 # Absolute convergence of the von Mangoldt series
 
 `∑_m Λ(m) m^{-x}` converges for real `x > 1`.
 -/
+
+public section
 
 noncomputable section
 

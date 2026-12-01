@@ -1,4 +1,6 @@
-import Phi2NB.Defs
+module
+
+public import Phi2NB.Defs
 
 /-!
 # API for `HasResidue`
@@ -10,6 +12,8 @@ General facts about `HasResidue f a c := Tendsto (fun s => (s - a) * f s) (𝓝[
 
 Every statement looks only at punctured neighbourhoods, so values at the pole (junk) never matter.
 -/
+
+public section
 
 noncomputable section
 

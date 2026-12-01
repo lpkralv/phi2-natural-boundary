@@ -1,5 +1,11 @@
-import Phi2NB.PhiR.Proof.Defs
-import Phi2NB.Phi2.Fill.ACommon
+module
+
+public import Phi2NB.PhiR.Proof.Defs
+public import Phi2NB.Phi2.Fill.ACommon
+
+/-! Differentiability of the Mellin tail `ER`. -/
+
+public section
 
 noncomputable section
 

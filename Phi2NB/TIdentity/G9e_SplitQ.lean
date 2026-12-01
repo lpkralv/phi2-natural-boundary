@@ -1,10 +1,14 @@
-import Phi2NB.TIdentity.Basic
+module
+
+public import Mathlib
 
 /-!
 # Powers of `t` on `(0, 1]`
 
 `t^r` is integrable on `(0, 1]` with `∫_0^1 t^r dt = 1/(r+1)` for `Re r > -1`, and `t^(w+1) = t^w t` for `t > 0`.
 -/
+
+public section
 
 noncomputable section
 

@@ -1,4 +1,10 @@
-import Phi2NB.Phi2.Proof.M3Base
+module
+
+public import Phi2NB.Phi2.Proof.M3Base
+
+/-! Measurability and integrability lemmas for the zero sum and Mellin integrals. -/
+
+public section
 
 noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics

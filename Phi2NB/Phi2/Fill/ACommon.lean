@@ -1,5 +1,8 @@
-import Phi2NB.Phi2.Proof.Defs
-import Phi2NB.TIdentity.Assembly
+module
+
+public import Phi2NB.Phi2.Proof.Defs
+public import Phi2NB.TIdentity.Assembly
+public import Phi2NB.TIdentity.G7d_QcontBound
 
 /-!
 # The Mellin side of the continuation of `Φ₂`
@@ -15,6 +18,8 @@ Index sets. `Λ(0) = 0`, so the sums over `ℕ` (and `ℕ × ℕ`) are sums over
 `posNat = {n | n ≠ 0}` and `posPair = {mn | mn.1 ≠ 0 ∧ mn.2 ≠ 0}` and transferred with
 `hasSum_subtype_iff_of_support_subset` / `tsum_subtype_eq_of_support_subset`.
 -/
+
+public section
 
 noncomputable section
 

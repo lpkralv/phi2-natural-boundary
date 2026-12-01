@@ -1,6 +1,8 @@
-import Phi2NB.Phi2.Proof.M3Radial
-import Phi2NB.Paper2.M1.Fill.sum_zetaMult_window_le
-import Phi2NB.Paper2.M2.Fill.zetaMult_le_log
+module
+
+public import Phi2NB.Phi2.Proof.M3Radial
+public import Phi2NB.Paper2.M1.Fill.sum_zetaMult_window_le
+public import Phi2NB.Paper2.M2.Fill.zetaMult_le_log
 
 /-! Unit-interval weights of `A_τ`: `Aidx_bin_le`. The map `i ↦ (i : ℂ)` is injective from `A_τ` into the
 zeros, and sends the fibre `Im i ∈ [v, v+1)` into the window `|Im ρ - v| ≤ 1`, which is finite with
@@ -8,6 +10,8 @@ zeros, and sends the fibre `Im i ∈ [v, v+1)` into the window `|Im ρ - v| ≤ 
 ≤ C' log(v + Y + 4)` (`M2.zetaMult_le_log`), and `log(v + Y + 4) ≤ log((v+3)(Y+2))
 ≤ (1 + log(Y+2)/log 3) log(v+3)` for `v ≥ 0`. So the total weight is `≤ K log²(v+3)`. (Bounding the number of
 distinct zeros and each multiplicity separately would give only `log³`.) -/
+
+public section
 
 noncomputable section
 

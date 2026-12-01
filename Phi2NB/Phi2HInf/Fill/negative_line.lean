@@ -1,9 +1,13 @@
-import Phi2NB.PhiR.Statement
-import Phi2NB.HInfSupport.Paper2.Defs
-import Phi2NB.HInfSupport.Paper2.M5.Fill.QCommon
+module
+
+public import Phi2NB.PhiR.Statement
+public import Phi2NB.HInfSupport.Paper2.Defs
+public import Phi2NB.HInfSupport.Paper2.M5.Fill.QCommon
 
 /-! Extracted for v1.2 from `GoldbachBoundaries.Phi2HInf.Fill.negative_line`.
 Shared v1.1 declarations are imported; source helpers taking full `Z2` use the suffix `_fullZ2`. -/
+
+public section
 
 noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory

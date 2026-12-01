@@ -1,10 +1,12 @@
-import Phi2NB.Phi2.Fill.zetaMult_conj
-import Phi2NB.Paper2.M5.Fill.QCommon
-import Phi2NB.Paper2.M5.Fill.exists_sep_height
-import Phi2NB.Paper2.M5.Fill.summable_zeros_inv_sq
-import Phi2NB.Paper2.M5.Fill.rectangleIntegral'_eq_sum_of_simplePoles_rect
-import Phi2NB.Paper2.M2.Fill.zetaMult_le_log
-import Phi2NB.Paper2.M4b.Fill.isBigO_mul_sub_residue
+module
+
+public import Phi2NB.Phi2.Fill.zetaMult_conj
+public import Phi2NB.Paper2.M5.Fill.QCommon
+public import Phi2NB.Paper2.M5.Fill.exists_sep_height
+public import Phi2NB.Paper2.M5.Fill.summable_zeros_inv_sq
+public import Phi2NB.Paper2.M5.Fill.rectangleIntegral'_eq_sum_of_simplePoles_rect
+public import Phi2NB.Paper2.M2.Fill.zetaMult_le_log
+public import Phi2NB.Paper2.M4b.Fill.isBigO_mul_sub_residue
 
 /-!
 # Helpers for the explicit formula (`Phi2/Proof/M2Explicit.lean`)
@@ -18,6 +20,8 @@ import Phi2NB.Paper2.M4b.Fill.isBigO_mul_sub_residue
   `ζ ≠ 0` and `‖ψ(σ + iy)‖ ≤ C log(|y| + 3)` (every zero is at distance `≥ |σ - 1/2|` from the line).
 * `fillB_integrable_kernelL_line`: `kernelL t` is integrable on such a line.
 -/
+
+public section
 
 noncomputable section
 

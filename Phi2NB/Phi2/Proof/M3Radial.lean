@@ -1,9 +1,11 @@
-import Phi2NB.Phi2.Proof.M3Base
-import Phi2NB.Phi2.Fill.norm_zeroSum_le
-import Phi2NB.Phi2.Fill.integral_zeroSum_sq
-import Phi2NB.Phi2.Fill.RrL_eq_cauchyT_add_Kc
-import Phi2NB.Phi2.Fill.norm_Kc_le
-import Phi2NB.Phi2.Fill.tendsto_eta_cauchyT
+module
+
+public import Phi2NB.Phi2.Proof.M3Base
+public import Phi2NB.Phi2.Fill.norm_zeroSum_le
+public import Phi2NB.Phi2.Fill.integral_zeroSum_sq
+public import Phi2NB.Phi2.Fill.RrL_eq_cauchyT_add_Kc
+public import Phi2NB.Phi2.Fill.norm_Kc_le
+public import Phi2NB.Phi2.Fill.tendsto_eta_cauchyT
 
 /-!
 # The Cauchy transform and the radial limit
@@ -23,6 +25,8 @@ Route, with the remainder of the explicit formula (`hL_explicit`):
 At `τ = 0` the limit for `H` is `μ{0}/Γ(1)`; the constant `-2 log(2π)` in the radial coefficient of `Φ₂` at `1` sits in
 `phi2Main`'s pole at `s = 1`. The boundary argument never uses `τ = 0`.
 -/
+
+public section
 
 noncomputable section
 

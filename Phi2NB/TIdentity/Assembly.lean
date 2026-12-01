@@ -1,9 +1,9 @@
-import Phi2NB.TIdentity.G7d_QcontBound
-import Phi2NB.TIdentity.G8d_ContourShift
-import Phi2NB.TIdentity.Basic
-import Phi2NB.TIdentity.G9e_SplitQ
-import Phi2NB.TIdentity.G9g_HolomorphyIoc
-import Phi2NB.TIdentity.G9h_HolomorphyIoi
+module
+
+public import Phi2NB.TIdentity.G8d_ContourShift
+public import Phi2NB.TIdentity.G9e_SplitQ
+public import Phi2NB.TIdentity.G9g_HolomorphyIoc
+public import Phi2NB.TIdentity.G9h_HolomorphyIoi
 
 /-!
 # Two residue facts
@@ -11,6 +11,8 @@ import Phi2NB.TIdentity.G9h_HolomorphyIoi
 The residue of a product of a function with a residue and a function continuous at the point, and the residue
 `1/Γ(2) = 1` of `1/(Γ(s)(s - 2))` at `s = 2`.
 -/
+
+public section
 
 noncomputable section
 

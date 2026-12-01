@@ -1,6 +1,10 @@
-import Phi2NB.PhiR.Proof.Defs
+module
+
+public import Phi2NB.Defs
 
 /-! `noMeromorphicExtensionAt_comp_sub_iff` (step M3). Translation invariance of `NoMeromorphicExtensionAt`. -/
+
+public section
 
 noncomputable section
 

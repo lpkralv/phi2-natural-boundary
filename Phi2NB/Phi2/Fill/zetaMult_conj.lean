@@ -1,11 +1,15 @@
-import Phi2NB.Phi2.Proof.M1Continuation
-import Phi2NB.Paper2.M5.Fill.noMeromorphicExtensionAt_of_line_blowup
-import Phi2NB.Paper2.M5.Fill.exists_ordinate_in_interval
-import Phi2NB.Density
+module
+
+public import Phi2NB.Phi2.Proof.M1Continuation
+public import Phi2NB.Paper2.M5.Fill.noMeromorphicExtensionAt_of_line_blowup
+public import Phi2NB.Paper2.M5.Fill.exists_ordinate_in_interval
+public import Phi2NB.Density
 
 /-! Conjugate zeros have the same multiplicity: `zetaMult_conj`. `ψ(s̄) = conj ψ(s)` (`riemannZeta_conj`, Mathlib's
 `deriv_conj_conj`), so `(s - ρ̄) ψ(s) = conj((s̄ - ρ)ψ(s̄))`, and the residue `-m(ρ)` of `ψ` at `ρ` is carried to
 `ρ̄`; `HasResidue.unique` against `hasResidue_negLogDerivZeta_of_mem_nontrivialZeros` at `ρ̄` gives `m(ρ̄) = m(ρ)`. -/
+
+public section
 
 noncomputable section
 

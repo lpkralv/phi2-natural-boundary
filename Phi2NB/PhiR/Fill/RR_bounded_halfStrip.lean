@@ -1,10 +1,14 @@
-import Phi2NB.PhiR.Proof.M1Mellin
+module
+
+public import Phi2NB.PhiR.Proof.M1Mellin
 
 /-! `RR_bounded_halfStrip` (step M4). Half-strip bounds for the remainder of identity (22).
 
 On `a ≤ σ ≤ r + 2` the closed rectangle is compact and inside `σ > r - 3/2`, where `R` is continuous. On `σ ≥ r + 2`,
 `R = RRraw r = Φ_r - (three terms)` (the identity of `PhiR_eq_explicit`), and every Dirichlet series there is bounded by its absolute
 series at the left edge (`Φ_r` at `r + 2`, `ζ` and `ζ'/ζ` at `3`, `Φ₂` at `4`), while `|1/P_j(s)| ≤ 1`. -/
+
+public section
 
 noncomputable section
 

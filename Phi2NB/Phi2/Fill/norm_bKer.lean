@@ -1,8 +1,12 @@
-import Phi2NB.Phi2.Proof.M3Radial
+module
+
+public import Phi2NB.Phi2.Proof.M3Radial
 
 /-! The modulus of `b_τ`: `norm_bKer`. `Γ(1/2 - ix) = conj Γ(1/2 + ix)` (`Complex.Gamma_conj`) and the
 reflection formula `Γ(z)Γ(1-z) = π/sin πz` at `z = 1/2 + ix` (`sin(π/2 + iπx) = cosh πx`) give
 `|Γ(1/2 + ix)|² = π/cosh πx`. -/
+
+public section
 
 noncomputable section
 

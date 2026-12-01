@@ -1,9 +1,13 @@
-import Phi2NB.BoundaryLemma
-import Phi2NB.TIdentity.Assembly
+module
+
+public import Phi2NB.BoundaryLemma
+public import Phi2NB.TIdentity.Assembly
 
 /-!
 # Half-planes are preconnected
 -/
+
+public section
 
 noncomputable section
 

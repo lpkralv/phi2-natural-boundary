@@ -1,9 +1,12 @@
-import Phi2NB.PhiR.Statement
-import Phi2NB.HInfSupport.Paper2.Defs
-import Phi2NB.HInfSupport.Paper2.M1.Fill.BCommon
+module
+
+public import Phi2NB.HInfSupport.Paper2.Defs
+public import Phi2NB.HInfSupport.Paper2.M1.Fill.BCommon
 
 /-! Extracted for v1.2 from `GoldbachBoundaries.Paper2.M1.Fill.Binf_le_Bsup_le_one`.
 Shared v1.1 declarations are imported; source helpers taking full `Z2` use the suffix `_fullZ2`. -/
+
+public section
 
 noncomputable section
 

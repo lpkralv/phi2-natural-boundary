@@ -1,6 +1,12 @@
-import Phi2NB.PhiR.Proof.Defs
-import Phi2NB.Phi2.Fill.ACommon
-import Mathlib.Data.Nat.Choose.Cast
+module
+
+public import Phi2NB.PhiR.Proof.Defs
+public import Phi2NB.Phi2.Fill.ACommon
+public import Mathlib.Data.Nat.Choose.Cast
+
+/-! The binomial expansion of the remainder `QR`. -/
+
+public section
 
 noncomputable section
 

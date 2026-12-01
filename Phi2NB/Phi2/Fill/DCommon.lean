@@ -1,6 +1,10 @@
-import Phi2NB.Phi2.Proof.M3Radial
+module
+
+public import Phi2NB.Paper2.Defs
 
 /-! Helpers for `sum_bKer_ne_zero`: summing a weighted family over unit-interval fibres. -/
+
+public section
 
 noncomputable section
 

@@ -1,7 +1,9 @@
-import Phi2NB.PhiR.Proof.M2Continuation
-import Phi2NB.Phi2.Proof.M5Boundary
-import Phi2NB.PhiR.Fill.noMeromorphicExtensionAt_comp_sub_iff
-import Phi2NB.PhiR.Fill.noMeromorphicExtensionAt_iff_of_eq_add_mul
+module
+
+public import Phi2NB.PhiR.Proof.M2Continuation
+public import Phi2NB.Phi2.Proof.M5Boundary
+public import Phi2NB.PhiR.Fill.noMeromorphicExtensionAt_comp_sub_iff
+public import Phi2NB.PhiR.Fill.noMeromorphicExtensionAt_iff_of_eq_add_mul
 
 /-!
 # Step M3: the natural boundary of `Φ_r` (Theorem 7.1(ii)), transferred from `Φ₂`
@@ -17,6 +19,8 @@ Lemmas proved in `Fill/` (abstract complex analysis, no number theory): `noMerom
 `eventuallyEq_nhdsNE_of_agree_halfPlane`, `PhiRc_eq_add_mul`, `Phi2c_natural_boundary`,
 `noMeromorphicExtensionAt_PhiR_iff`, `phiR_boundary`.
 -/
+
+public section
 
 noncomputable section
 

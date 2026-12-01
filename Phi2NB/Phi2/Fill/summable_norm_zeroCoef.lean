@@ -1,9 +1,13 @@
-import Phi2NB.Phi2.Fill.BCommon
+module
+
+public import Phi2NB.Phi2.Fill.BCommon
 
 /-! `∑_ρ |a_ρ| < ∞`: `summable_norm_zeroCoef`. `‖a_ρ‖ = m(ρ)|Γ(1/2 + iγ)|`, with
 `m(ρ) ≤ C log(|γ| + 3) ≤ 2C(1 + |γ|)` (`M2.zetaMult_le_log`) and `|Γ(1/2 + iγ)|(1 + |γ|)³ ≤ K`
 (`TIdentity.norm_Gamma_mul_one_add_abs_im_pow_le`), so `‖a_ρ‖ ≤ 2CK(1 + |γ|)^{-2}`, summable by
 `M5.summable_zeros_inv_sq`. -/
+
+public section
 
 noncomputable section
 

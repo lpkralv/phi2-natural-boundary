@@ -1,6 +1,12 @@
-import Phi2NB.Phi2.Proof.M3Base
-import Phi2NB.Phi2.Fill.CCommon
-import Phi2NB.Phi2.Fill.norm_zeroSum_le
+module
+
+public import Phi2NB.Phi2.Proof.M3Base
+public import Phi2NB.Phi2.Fill.CCommon
+public import Phi2NB.Phi2.Fill.norm_zeroSum_le
+
+/-! The Mellin transform of the squared zero sum on `(0, 1]`. -/
+
+public section
 
 noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics

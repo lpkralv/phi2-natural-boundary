@@ -1,6 +1,7 @@
-import Phi2NB.Defs
-import PrimeNumberTheoremAnd.Consequences
-import PrimeNumberTheoremAnd.Mathlib.NumberTheory.LSeries.RiemannZetaHadamard
+module
+
+public import Phi2NB.Defs
+public import PrimeNumberTheoremAnd.Mathlib.NumberTheory.LSeries.RiemannZetaHadamard
 
 /-!
 # Non-trivial zeros of arbitrarily large height
@@ -16,6 +17,8 @@ equation `ξ(1-s) = ξ(s)` reflects `Re ≤ 0` into it). The divisor of `ξ` has
 so there are non-trivial zeros of arbitrarily large modulus; they lie in the strip `0 < Re < 1`, so their heights
 are unbounded, and conjugation turns a large negative height into a large positive one.
 -/
+
+public section
 
 noncomputable section
 
@@ -87,7 +90,7 @@ lemma riemannXi_eq_zero_of_divisor_ne_zero {z : ℂ}
 lemma norm_weierstrassFactor_one_le (u : ℂ) :
     ‖weierstrassFactor 1 u‖ ≤ Real.exp (2 * ‖u‖) := by
   have hpl : partialLogSum 1 u = u := by
-    simp [partialLogSum, logTaylor, Finset.sum_range_succ]
+    simp [partialLogSum_eq_sum]
   rw [weierstrassFactor_def, hpl, norm_mul, Complex.norm_exp]
   have h1 : ‖1 - u‖ ≤ Real.exp ‖u‖ := by
     calc ‖1 - u‖ ≤ ‖(1 : ℂ)‖ + ‖u‖ := norm_sub_le _ _

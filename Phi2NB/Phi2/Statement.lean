@@ -1,5 +1,7 @@
-import Phi2NB.Phi2.Defs
-import Phi2NB.Phi2.Proof.M5Boundary
+module
+
+public import Phi2NB.Phi2.Defs
+public import Phi2NB.Phi2.Proof.M5Boundary
 
 /-!
 # Under RH, `Re s = 1` is a natural boundary of `Φ₂`
@@ -35,6 +37,8 @@ The symmetry of the zeros with their multiplicities, (ZeroSymmetry), is not a pr
 The proof is in `Phi2/Proof/` (the main steps) and `Phi2/Fill/` (the supporting lemmas), with no `sorry`;
 `#print axioms GoldbachBoundaries.phi2_natural_boundary` gives `[propext, Classical.choice, Quot.sound]`.
 -/
+
+public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import Phi2NB.Phi2.Fill.ACommon
+module
+
+public import Phi2NB.Phi2.Fill.ACommon
 
 /-! `e₁` and `E₂` are entire; the proofs are `FillA.differentiable_e1L'` and `FillA.differentiable_E2L'` in `Phi2/Fill/ACommon.lean`. -/
+
+public section
 
 noncomputable section
 

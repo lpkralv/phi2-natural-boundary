@@ -1,8 +1,10 @@
-import Phi2NB.PhiR.Defs
-import Phi2NB.PhiR.Proof.M3Boundary
-import Phi2NB.PhiR.Proof.M4Reduction
-import Phi2NB.PhiR.Proof.M5Radial
-import Phi2NB.Phi2.Statement
+module
+
+public import Phi2NB.PhiR.Defs
+public import Phi2NB.PhiR.Proof.M3Boundary
+public import Phi2NB.PhiR.Proof.M4Reduction
+public import Phi2NB.PhiR.Proof.M5Radial
+public import Phi2NB.Phi2.Statement
 
 /-!
 # Under RH, `Re s = r - 1` is a natural boundary of `Φ_r` for every `r ≥ 2`
@@ -21,6 +23,8 @@ release uses only the local-count conjunct of the stronger premise `Z2`. The oth
 have identical definitions. No theorem here uses that file; it records the comparison with the premises the extension
 was first written against.
 -/
+
+public section
 
 noncomputable section
 

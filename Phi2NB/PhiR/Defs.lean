@@ -1,4 +1,6 @@
-import Phi2NB.PhiR.PremiseCorrespondence
+module
+
+public import Phi2NB.PhiR.PremiseCorrespondence
 
 /-!
 # Definitions for "under RH, `Re s = r - 1` is a natural boundary of `Φ_r`" (`r ≥ 2`)
@@ -17,6 +19,8 @@ Everything else (`halfPlane`, `HH`, `lineOne`, `NontrivialZeros`, `zetaMult`, `H
 off `σ > r`: continuations are quantified functions that agree with it on `σ > r`.
 -/
 
+public section
+
 noncomputable section
 
 open Complex Filter Topology Set Metric
@@ -28,20 +32,20 @@ namespace GoldbachBoundaries
 
 Indexed by `Fin r → ℕ`: a tuple with some `k_i = 0` contributes `0` because `Λ(0) = 0`, so this is the sum over
 `k_i ≥ 1` (`PhiR_term_eq_zero` in `Statement.lean`). For `r = 2` it is `Phi2` at every `s` (`PhiR_two`). -/
-def PhiR (r : ℕ) (s : ℂ) : ℂ :=
+@[expose] def PhiR (r : ℕ) (s : ℂ) : ℂ :=
   ∑' k : Fin r → ℕ, (∏ i, ((ArithmeticFunction.vonMangoldt (k i) : ℝ) : ℂ)) *
     (((∑ i, k i : ℕ) : ℂ)) ^ (-s)
 
 /-- The vertical line `σ = a`. (`lineAt 1 = lineOne`, `lineAt_one`.) -/
-def lineAt (a : ℝ) : Set ℂ := {s | s.re = a}
+@[expose] def lineAt (a : ℝ) : Set ℂ := {s | s.re = a}
 
 /-- `P_j(s) = (s - 1)(s - 2) ⋯ (s - j)`, `P_0 = 1` (Section 7 of the paper). `Γ(s - j)/Γ(s) = 1/P_j(s)`. -/
-def polyP (j : ℕ) (s : ℂ) : ℂ := ∏ l ∈ Finset.Icc 1 j, (s - (l : ℂ))
+@[expose] def polyP (j : ℕ) (s : ℂ) : ℂ := ∏ l ∈ Finset.Icc 1 j, (s - (l : ℂ))
 
 /-- The poles of the continuation of `Φ_r` in `σ > r - 1`: `r` and `r - 1 + ρ` for every non-trivial zero `ρ` (under
 RH the points `r - 1/2 + iγ`). Defined without RH; it lies in `σ > r - 1` unconditionally (`phiRPoles_subset`).
 `phiRPoles 2 = phi2Poles` (`phiRPoles_two`). -/
-def phiRPoles (r : ℕ) : Set ℂ := {(r : ℂ)} ∪ {s | ∃ ρ ∈ NontrivialZeros, s = ((r : ℂ) - 1) + ρ}
+@[expose] def phiRPoles (r : ℕ) : Set ℂ := {(r : ℂ)} ∪ {s | ∃ ρ ∈ NontrivialZeros, s = ((r : ℂ) - 1) + ρ}
 
 /-- The residues of the continuation of `Φ_r` at its poles in `σ > r - 1`: `1/(r-1)! = 1/Γ(r)` at `r`, and
 `-r m(ρ) Γ(ρ)/Γ(ρ + r - 1)` at `r - 1 + ρ`. They come from the terms `x^{-r}` and `r x^{-(r-1)} h(x)` of
@@ -50,7 +54,7 @@ def phiRPoles (r : ℕ) : Set ℂ := {(r : ℂ)} ∪ {s | ∃ ρ ∈ NontrivialZ
 
 The residue at `r - 1 + ρ` is derived in the proof of Theorem 7.1(i) of the paper from identity (21) and the residues
 of `ζ'/ζ` and `Φ₂` (both terms have a pole there; they combine to `m(ρ) Γ(ρ)/Γ(ρ + r - 1) · (r(r-2) - r(r-1))`). -/
-def HasPhiRResidues (r : ℕ) (v : ℂ → ℂ) : Prop :=
+@[expose] def HasPhiRResidues (r : ℕ) (v : ℂ → ℂ) : Prop :=
   v (r : ℂ) = 1 / ((r - 1).factorial : ℂ) ∧
   ∀ ρ ∈ NontrivialZeros,
     v (((r : ℂ) - 1) + ρ) = -((r : ℂ) * (zetaMult ρ : ℂ)) * Gamma ρ / Gamma (ρ + ((r : ℂ) - 1))

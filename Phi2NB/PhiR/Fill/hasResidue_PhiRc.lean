@@ -1,4 +1,6 @@
-import Phi2NB.PhiR.Fill.BCommon
+module
+
+public import Phi2NB.PhiR.Fill.BCommon
 
 /-!
 # `hasResidue_PhiRc` (step M2)
@@ -13,6 +15,8 @@ import Phi2NB.PhiR.Fill.BCommon
   `ψ(s - r + 1)` has residue `-m(ρ)`, times `B Γ(ρ)`; `A/(s - r)` and `K` are analytic. Total
   `-m(ρ) Γ(ρ) (2C + B)/Γ(s) = -r m(ρ) Γ(ρ)/Γ(s)`.
 -/
+
+public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
-import Phi2NB.PhiR.Statement
-import Phi2NB.HInfSupport.Paper2.Defs
+module
+
+public import Phi2NB.HInfSupport.Paper2.Defs
+public import Phi2NB.Density
 
 /-! Extracted for v1.2 from `GoldbachBoundaries.Paper2.M1.Fill.Bsup_facts`.
 Shared v1.1 declarations are imported; source helpers taking full `Z2` use the suffix `_fullZ2`. -/
+
+public section
 
 noncomputable section
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory

@@ -1,11 +1,14 @@
-import Phi2NB.TIdentity.G7d_QcontBound
-import Phi2NB.TIdentity.Basic
+module
+
+public import Mathlib
 
 /-!
 # Differentiability facts for the contour shift
 
 `Γ` is differentiable on `Re z > 0`, and `z ↦ t^{-z}` is entire for `t > 0`.
 -/
+
+public section
 
 noncomputable section
 

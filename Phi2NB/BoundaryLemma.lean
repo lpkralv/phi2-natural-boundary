@@ -1,4 +1,6 @@
-import Phi2NB.Defs
+module
+
+public import Phi2NB.Defs
 
 /-!
 # Agreement off a discrete set and agreement near a point
@@ -7,6 +9,8 @@ If two functions agree off a discrete subset of a set `S`, they agree on a punct
 `a` of which `S` is a neighbourhood. This is the step that transfers pole orders between two functions that agree
 off a discrete set.
 -/
+
+public section
 
 open Complex Filter Topology Set Metric
 

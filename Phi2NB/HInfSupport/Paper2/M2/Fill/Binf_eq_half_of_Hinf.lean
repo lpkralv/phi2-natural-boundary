@@ -1,10 +1,13 @@
-import Phi2NB.PhiR.Statement
-import Phi2NB.HInfSupport.Paper2.Defs
-import Phi2NB.HInfSupport.Paper2.M1.Fill.BCommon
-import Phi2NB.HInfSupport.Paper2.M1.Fill.half_le_Binf
+module
+
+public import Phi2NB.HInfSupport.Paper2.Defs
+public import Phi2NB.HInfSupport.Paper2.M1.Fill.BCommon
+public import Phi2NB.HInfSupport.Paper2.M1.Fill.half_le_Binf
 
 /-! Extracted for v1.2 from `GoldbachBoundaries.Paper2.M2.Fill.Binf_eq_half_of_Hinf`.
 Shared v1.1 declarations are imported; source helpers taking full `Z2` use the suffix `_fullZ2`. -/
+
+public section
 
 noncomputable section
 

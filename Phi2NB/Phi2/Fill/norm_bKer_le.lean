@@ -1,8 +1,12 @@
-import Phi2NB.Phi2.Proof.M3Radial
-import Phi2NB.Phi2.Fill.norm_bKer
+module
+
+public import Phi2NB.Phi2.Proof.M3Radial
+public import Phi2NB.Phi2.Fill.norm_bKer
 
 /-! Decay of `|b_τ|`: `norm_bKer_le`, from `norm_bKer`: for `0 ≤ a ≤ b`,
 `cosh a ≤ e^a = e^b e^{-(b-a)} ≤ 2 e^{-(b-a)} cosh b`, applied at `a = πu₀, b = πu` and `a = π(u₀+τ), b = π(u+τ)`. -/
+
+public section
 
 noncomputable section
 

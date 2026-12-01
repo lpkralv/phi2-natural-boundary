@@ -1,4 +1,6 @@
-import Phi2NB.PhiR.Fill.BCommon
+module
+
+public import Phi2NB.PhiR.Fill.BCommon
 
 /-!
 # `analyticOnNhd_PhiRc` (step M2)
@@ -9,6 +11,8 @@ import Phi2NB.PhiR.Fill.BCommon
 (`fillB_analyticAt_negLogDerivZeta_shift`); `A_r/(s - r)` is analytic (`s ≠ r`); `K_r` is holomorphic on
 `σ > r - 3/2` (`differentiableOn_KR`); `1/Γ` is entire.
 -/
+
+public section
 
 noncomputable section
 

@@ -1,4 +1,8 @@
+module
+
 import Phi2NB
+
+/-! Axiom audit for the natural-boundary theorems and their supporting results. -/
 
 #print axioms GoldbachBoundaries.phi2_natural_boundary
 #print axioms GoldbachBoundaries.phi2_natural_boundary_classical

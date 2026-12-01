@@ -1,10 +1,14 @@
-import Phi2NB.Defs
+module
+
+public import Phi2NB.Defs
 
 /-!
 # Under RH, the non-trivial zeros lie on the critical line
 
 The form of Mathlib's `RiemannHypothesis` used for members of `NontrivialZeros`.
 -/
+
+public section
 
 noncomputable section
 

@@ -1,6 +1,8 @@
-import Phi2NB.PhiR.Proof.M1Mellin
-import Phi2NB.PhiR.Fill.analyticOnNhd_PhiRc
-import Phi2NB.PhiR.Fill.hasResidue_PhiRc
+module
+
+public import Phi2NB.PhiR.Proof.M1Mellin
+public import Phi2NB.PhiR.Fill.analyticOnNhd_PhiRc
+public import Phi2NB.PhiR.Fill.hasResidue_PhiRc
 
 /-!
 # Step M2: the continuation of `Φ_r` to `σ > r - 1`, its poles and residues
@@ -14,6 +16,8 @@ Lemmas proved in `Fill/`: `analyticOnNhd_PhiRc`, `hasResidue_PhiRc`. Proved in t
 `phiRCoef_ne_zero`, `meromorphicOn_phiRRest`, `meromorphicOn_PhiRc`, `phiRPoles_subset_halfPlane`,
 `phiR_continuation`.
 -/
+
+public section
 
 noncomputable section
 

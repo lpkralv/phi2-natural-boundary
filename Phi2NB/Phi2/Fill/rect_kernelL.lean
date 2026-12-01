@@ -1,4 +1,6 @@
-import Phi2NB.Phi2.Fill.BCommon
+module
+
+public import Phi2NB.Phi2.Fill.BCommon
 
 /-! The residue theorem for `kernelL t` on a rectangle: `rect_kernelL`. Apply
 `M5.rectangleIntegral'_eq_sum_of_simplePoles_rect` on `[2/5, 3/4] × [-Y', Y']` with `S` the zeros with `|γ| < Y'`. Off
@@ -6,6 +8,8 @@ import Phi2NB.Phi2.Fill.BCommon
 horizontal side, excluded by `hside`), and `kernelL t = (t^{-w}Γ(w)) ψ(w)` is holomorphic there. At `ρ ∈ S` the
 principal part is `t^{-ρ}Γ(ρ)(-m(ρ))/(w - ρ)` (`M4b.isBigO_mul_sub_residue`,
 `hasResidue_negLogDerivZeta_of_mem_nontrivialZeros`). -/
+
+public section
 
 noncomputable section
 
